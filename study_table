@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخطط جدول الدراسة الذكي | الشهادة السودانية - فضاء للتعلم</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f7fb;
+            color: #1e293b;
+        }
+        /* تخصيص شريط التمرير Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0284c7;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(2, 132, 199, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0284c7;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(2, 132, 199, 0.4);
+        }
+        /* تنسيقات الطباعة / PDF */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                font-size: 12px;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #cbd5e1 !important;
+            }
+            .bg-gradient-to-l, .bg-gradient-to-r {
+                background: #0c4a6e !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- الهيدر الرئيسي -->
+    <header class="bg-gradient-to-l from-brand-900 via-brand-800 to-brand-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-center md:text-right">
+                <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold mb-2">
+                    <span>🎓</span>
+                    <span>مخصص لطلاب الشهادة السودانية</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">مخطط جدول الدراسة الذكي</h1>
+                <p class="text-brand-100 text-sm sm:text-base mt-1">وزّع ساعاتك الدراسية بدقة حسب نسبة تغطيتك لكل مادة ومستوى صعوبتها</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 no-print">
+                <button id="btnPrint" onclick="window.print()" class="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-brand-50 font-bold px-4 py-2.5 rounded-xl shadow transition text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+                    طباعة / حفظ كـ PDF
+                </button>
+                <button id="btnReset" onclick="openResetModal()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold px-4 py-2.5 rounded-xl transition text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    إعادة ضبط
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- 1. إعدادات الوقت والدراسة -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 print-break-inside">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                <h2 class="text-lg font-bold text-brand-900 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center text-base">⚙️</span>
+                    إعدادات الوقت والدراسة
+                </h2>
+                <label class="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer select-none no-print">
+                    <input type="checkbox" id="includeCompletedReview" class="w-4 h-4 accent-brand-600 rounded">
+                    <span>إدراج مراجعة خفيفة للمواد المكتملة 100%</span>
+                </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- ساعات الدراسة اليومية -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                    <label for="dailyHours" class="block text-xs font-bold text-slate-600 mb-1.5">عدد ساعات الدراسة يومياً</label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="dailyHours" min="0.5" max="16" step="0.5" value="5" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-base font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">ساعة/يوم</span>
+                    </div>
+                </div>
+
+                <!-- أيام الدراسة في الأسبوع -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                    <label for="studyDays" class="block text-xs font-bold text-slate-600 mb-1.5">عدد أيام الدراسة في الأسبوع</label>
+                    <select id="studyDays" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="1">يوم واحد (+6 أيام راحة)</option>
+                        <option value="2">يومان (+5 أيام راحة)</option>
+                        <option value="3">3 أيام (+4 أيام راحة)</option>
+                        <option value="4">4 أيام (+3 أيام راحة)</option>
+                        <option value="5">5 أيام (+يومين راحة)</option>
+                        <option value="6" selected>6 أيام (+ يوم مراجعة وراحة)</option>
+                        <option value="7">7 أيام (بدون يوم راحة)</option>
+                    </select>
+                </div>
+
+                <!-- تاريخ الامتحان المتوقع -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                    <label for="examDate" class="block text-xs font-bold text-slate-600 mb-1.5">تاريخ الامتحان المتوقع</label>
+                    <input type="date" id="examDate" value="2027-04-28" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <!-- فترة التركيز المفضلة -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
+                    <label for="focusPeriod" class="block text-xs font-bold text-slate-600 mb-1.5">فترة التركيز المفضلة</label>
+                    <select id="focusPeriod" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="morning" selected>صباحاً (5:00 ص - 12:00 م)</option>
+                        <option value="afternoon">عصراً (2:00 م - 7:00 م)</option>
+                        <option value="evening">مساءً (7:00 م - 12:00 ص)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. بطاقات الملخص السريع (KPIs) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 print-break-inside">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl shrink-0">⏱️</div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">إجمالي الساعات الأسبوعية</p>
+                    <p class="text-xl sm:text-2xl font-extrabold text-brand-900" id="kpiWeeklyHours">30 ساعة</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">📊</div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">متوسط التغطية العام</p>
+                    <p class="text-xl sm:text-2xl font-extrabold text-emerald-700" id="kpiAvgCoverage">0%</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">📅</div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-500">الأيام المتبقية للامتحان</p>
+                    <p class="text-xl sm:text-2xl font-extrabold text-amber-700" id="kpiDaysLeft">-- يوم</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl shrink-0">🎯</div>
+                <div class="min-w-0">
+                    <p class="text-xs font-semibold text-slate-500">أكثر مادة تحتاج تركيزاً</p>
+                    <p class="text-base sm:text-lg font-extrabold text-rose-700 truncate" id="kpiTopSubject">--</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. جدول إدخال المواد التفاعلي -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden print-break-inside">
+            <div class="p-5 sm:p-6 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100">
+                <div>
+                    <h2 class="text-lg font-bold text-brand-900 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center text-base">📚</span>
+                        جدول إدخال المواد ونسبة التغطية
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">حرّك شريط التمرير أو أدخل النسبة المئوية، وستتحدث جميع الساعات والجدول تلقائياً</p>
+                </div>
+                <button onclick="addSubject()" class="no-print inline-flex items-center justify-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-bold px-4 py-2 rounded-xl shadow-sm transition text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    إضافة مادة جديدة
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse min-w-[780px]">
+                    <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4 w-48">المادة</th>
+                            <th class="py-3 px-4 w-72">نسبة التغطية الحالية (%)</th>
+                            <th class="py-3 px-4 w-40">مستوى الصعوبة</th>
+                            <th class="py-3 px-4">ملاحظات (فصول ناقصة، إلخ)</th>
+                            <th class="py-3 px-3 w-14 text-center no-print">حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsInputBody" class="divide-y divide-slate-100 text-sm">
+                        <!-- يتم توليد الصفوف بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. النتائج المحسوبة والرسم البياني -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 print-break-inside">
+            <!-- جدول توزيع الساعات المحسوبة -->
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 pb-3 border-b border-slate-100">
+                    <h2 class="text-lg font-bold text-brand-900 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center text-base">🧮</span>
+                        توزيع الساعات المحسوبة تلقائياً
+                    </h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[560px]">
+                        <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="py-3 px-4">المادة</th>
+                                <th class="py-3 px-3 text-center">المتبقي</th>
+                                <th class="py-3 px-3 text-center">الأولوية</th>
+                                <th class="py-3 px-3 text-center">يومياً</th>
+                                <th class="py-3 px-3 text-center">أسبوعياً</th>
+                                <th class="py-3 px-4 w-36">التقدم</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- يتم التوليد بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- رسم بياني شريطي لتوزيع الساعات الأسبوعية -->
+            <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col">
+                <h2 class="text-lg font-bold text-brand-900 flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                    <span class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center text-base">📈</span>
+                    توزيع الساعات الأسبوعية
+                </h2>
+                <div id="hoursChartContainer" class="space-y-3.5 flex-1">
+                    <!-- يتم التوليد بواسطة JavaScript -->
+                </div>
+                <p class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-100">
+                    المعادلة: الوزن النسبي = (100 - نسبة التغطية) × معامل الصعوبة (سهل 1.0، متوسط 1.25، صعب 1.5).
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. الجدول الأسبوعي المقترح تلقائياً -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 print-break-inside">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100">
+                <div>
+                    <h2 class="text-lg font-bold text-brand-900 flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center text-base">🗓️</span>
+                        الجدول الأسبوعي المقترح (السبت إلى الجمعة)
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1" id="scheduleSubtitle">موزّع بالتنويع بين المواد الصعبة والسهلة مع مراعاة فترة تركيزك</p>
+                </div>
+                <button onclick="generateWeeklySchedule(true)" class="no-print inline-flex items-center justify-center gap-2 bg-brand-900 hover:bg-brand-800 text-white font-bold px-4 py-2 rounded-xl shadow-sm transition text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    تحديث / إعادة ترتيب الجدول
+                </button>
+            </div>
+
+            <div id="weeklyScheduleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- بطاقات أيام الأسبوع تُولّد بواسطة JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="bg-white border-t border-slate-200 mt-8 py-5 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-sm font-bold text-brand-900">
+                فضاء للتعلم - <a href="https://www.space4learn.com" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">www.space4learn.com</a>
+            </p>
+            <p class="text-xs text-slate-400 mt-1">تُحفظ جميع بياناتك تلقائياً في متصفحك فقط.</p>
+        </div>
+    </footer>
+
+    <!-- نافذة تأكيد إعادة الضبط (بدلاً من confirm) -->
+    <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3">⚠️</div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">إعادة ضبط القيم الافتراضية؟</h3>
+            <p class="text-sm text-slate-500 mb-5">سيؤدي هذا إلى استعادة مواد الشهادة السودانية الافتراضية وإلغاء التعديلات الحالية.</p>
+            <div class="flex items-center justify-center gap-2">
+                <button onclick="confirmReset()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-sm transition">نعم، إعادة ضبط</button>
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast صغير -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 no-print"></div>
+
+    <script>
+        // البيانات الافتراضية لمواد الشهادة السودانية
+        const DEFAULT_STATE = {
+            dailyHours: 5,
+            studyDays: 6,
+            examDate: '2027-04-28',
+            focusPeriod: 'morning',
+            includeCompletedReview: false,
+            subjects: [
+                { id: 1, name: 'الفيزياء', coverage: 45, difficulty: 'hard', notes: 'مراجعة الكهرباء والمغناطيسية' },
+                { id: 2, name: 'الرياضيات', coverage: 50, difficulty: 'hard', notes: 'التفاضل والتكامل' },
+                { id: 3, name: 'الكيمياء', coverage: 40, difficulty: 'hard', notes: 'الكيمياء العضوية' },
+                { id: 4, name: 'الأحياء / الحاسوب', coverage: 60, difficulty: 'medium', notes: '' },
+                { id: 5, name: 'اللغة العربية', coverage: 70, difficulty: 'medium', notes: 'النحو والأدب' },
+                { id: 6, name: 'اللغة الإنجليزية', coverage: 65, difficulty: 'medium', notes: 'القطع والتعابير' },
+                { id: 7, name: 'التربية الإسلامية', coverage: 80, difficulty: 'easy', notes: 'حفظ السور المقررة' }
+            ]
+        };
+
+        const DIFFICULTY_META = {
+            easy: { label: 'سهل', weight: 1.0, badge: 'bg-emerald-100 text-emerald-700 border-emerald-200', bar: 'bg-emerald-500' },
+            medium: { label: 'متوسط', weight: 1.25, badge: 'bg-amber-100 text-amber-700 border-amber-200', bar: 'bg-amber-500' },
+            hard: { label: 'صعب', weight: 1.5, badge: 'bg-rose-100 text-rose-700 border-rose-200', bar: 'bg-rose-500' }
+        };
+
+        const CHART_COLORS = [
+            'bg-brand-600', 'bg-sky-500', 'bg-indigo-500', 'bg-emerald-500',
+            'bg-amber-500', 'bg-rose-500', 'bg-purple-500', 'bg-teal-500'
+        ];
+
+        const DAYS_AR = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+        const STORAGE_KEY = 'space4learn_sudan_planner_v1';
+        let state = loadState();
+        let calculatedData = [];
+        let scheduleSeedOffset = 0;
+
+        // تحميل الحالة من localStorage أو استخدام الافتراضي
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.subjects)) {
+                        return { ...DEFAULT_STATE, ...parsed };
+                    }
+                }
+            } catch (e) {
+                console.warn('تعذر قراءة البيانات المحفوظة:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        // حفظ الحالة في localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('تعذر حفظ البيانات:', e);
+            }
+        }
+
+        // إظهار إشعار بسيط
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            setTimeout(() => el.classList.add('opacity-0'), 2200);
+        }
+
+        // تحويل الساعات العشرية إلى نص (ساعة ودقيقة)
+        function formatHours(hours) {
+            const totalMinutes = Math.round(hours * 60);
+            if (totalMinutes <= 0) return '0 د';
+            const h = Math.floor(totalMinutes / 60);
+            const m = totalMinutes % 60;
+            if (h === 0) return `${m} دقيقة`;
+            if (m === 0) return `${h} ساعة`;
+            return `${h} س و ${m} د`;
+        }
+
+        // تحويل دقائق منذ منتصف الليل إلى صيغة 12 ساعة بالعربية
+        function formatTime12h(totalMins) {
+            const normalized = ((totalMins % 1440) + 1440) % 1440;
+            const h24 = Math.floor(normalized / 60);
+            const m = normalized % 60;
+            const period = h24 < 12 ? 'ص' : 'م';
+            let h12 = h24 % 12;
+            if (h12 === 0) h12 = 12;
+            return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+        }
+
+        // ربط مدخلات الإعدادات بالأحداث
+        function syncSettingsInputs() {
+            document.getElementById('dailyHours').value = state.dailyHours;
+            document.getElementById('studyDays').value = state.studyDays;
+            document.getElementById('examDate').value = state.examDate;
+            document.getElementById('focusPeriod').value = state.focusPeriod;
+            document.getElementById('includeCompletedReview').checked = !!state.includeCompletedReview;
+        }
+
+        function bindSettingsEvents() {
+            document.getElementById('dailyHours').addEventListener('input', (e) => {
+                const val = parseFloat(e.target.value);
+                state.dailyHours = isNaN(val) ? 0 : Math.min(16, Math.max(0.5, val));
+                recalculateAndRender();
+            });
+            document.getElementById('studyDays').addEventListener('change', (e) => {
+                state.studyDays = parseInt(e.target.value, 10) || 6;
+                recalculateAndRender();
+            });
+            document.getElementById('examDate').addEventListener('change', (e) => {
+                state.examDate = e.target.value;
+                recalculateAndRender();
+            });
+            document.getElementById('focusPeriod').addEventListener('change', (e) => {
+                state.focusPeriod = e.target.value;
+                recalculateAndRender();
+            });
+            document.getElementById('includeCompletedReview').addEventListener('change', (e) => {
+                state.includeCompletedReview = e.target.checked;
+                recalculateAndRender();
+            });
+        }
+
+        // رسم جدول إدخال المواد
+        function renderSubjectsInput() {
+            const tbody = document.getElementById('subjectsInputBody');
+            tbody.innerHTML = '';
+
+            if (state.subjects.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">لا توجد مواد حالياً. اضغط على "إضافة مادة جديدة" للبدء.</td></tr>`;
+                return;
+            }
+
+            state.subjects.forEach((subj) => {
+                const diff = DIFFICULTY_META[subj.difficulty] || DIFFICULTY_META.medium;
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-brand-50/40 transition';
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4">
+                        <input type="text" value="${escapeHtml(subj.name)}" onchange="updateSubject(${subj.id}, 'name', this.value)"
+                            class="w-full bg-transparent hover:bg-white focus:bg-white border border-transparent focus:border-brand-400 rounded-lg px-2 py-1.5 font-bold text-slate-800 focus:outline-none">
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                            <input type="range" min="0" max="100" step="1" value="${subj.coverage}"
+                                oninput="updateCoverageSync(${subj.id}, this.value, 'slider')"
+                                class="flex-1">
+                            <div class="flex items-center gap-1 shrink-0">
+                                <input type="number" id="cov-num-${subj.id}" min="0" max="100" step="1" value="${subj.coverage}"
+                                    oninput="updateCoverageSync(${subj.id}, this.value, 'number')"
+                                    class="w-16 text-center bg-slate-50 border border-slate-300 rounded-lg py-1 font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <span class="text-xs font-bold text-slate-500">%</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <select onchange="updateSubject(${subj.id}, 'difficulty', this.value)"
+                            class="w-full rounded-lg border px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-brand-500 ${diff.badge}">
+                            <option value="easy" ${subj.difficulty === 'easy' ? 'selected' : ''}>سهل (×1.0)</option>
+                            <option value="medium" ${subj.difficulty === 'medium' ? 'selected' : ''}>متوسط (×1.25)</option>
+                            <option value="hard" ${subj.difficulty === 'hard' ? 'selected' : ''}>صعب (×1.5)</option>
+                        </select>
+                    </td>
+                    <td class="py-3 px-4">
+                        <input type="text" value="${escapeHtml(subj.notes || '')}" placeholder="مثال: فصول ناقصة..."
+                            oninput="updateSubject(${subj.id}, 'notes', this.value, true)"
+                            class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 focus:border-brand-400 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none">
+                    </td>
+                    <td class="py-3 px-3 text-center no-print">
+                        <button onclick="deleteSubject(${subj.id})" title="حذف المادة"
+                            class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // مزامنة شريط التمرير مع الحقل الرقمي دون إعادة رسم الجدول بالكامل
+        function updateCoverageSync(id, val, source) {
+            let num = parseInt(val, 10);
+            if (isNaN(num)) num = 0;
+            num = Math.min(100, Math.max(0, num));
+
+            const subj = state.subjects.find(s => s.id === id);
+            if (!subj) return;
+            subj.coverage = num;
+
+            if (source === 'slider') {
+                const numInput = document.getElementById(`cov-num-${id}`);
+                if (numInput) numInput.value = num;
+            } else {
+                const tr = document.getElementById(`cov-num-${id}`)?.closest('tr');
+                const rangeInput = tr?.querySelector('input[type="range"]');
+                if (rangeInput) rangeInput.value = num;
+            }
+            recalculateAndRender(false);
+        }
+
+        function updateSubject(id, field, value, silent = false) {
+            const subj = state.subjects.find(s => s.id === id);
+            if (!subj) return;
+            subj[field] = value;
+            if (field === 'difficulty') {
+                renderSubjectsInput();
+            }
+            if (silent) {
+                saveState();
+            } else {
+                recalculateAndRender(false);
+            }
+        }
+
+        function addSubject() {
+            const newId = state.subjects.length > 0 ? Math.max(...state.subjects.map(s => s.id)) + 1 : 1;
+            state.subjects.push({
+                id: newId,
+                name: 'مادة جديدة',
+                coverage: 50,
+                difficulty: 'medium',
+                notes: ''
+            });
+            renderSubjectsInput();
+            recalculateAndRender();
+            showToast('تمت إضافة مادة جديدة');
+        }
+
+        function deleteSubject(id) {
+            state.subjects = state.subjects.filter(s => s.id !== id);
+            renderSubjectsInput();
+            recalculateAndRender();
+            showToast('تم حذف المادة');
+        }
+
+        // الحسابات الأساسية وتحديث الواجهة
+        function recalculateAndRender(shouldRenderInput = false) {
+            saveState();
+            if (shouldRenderInput) renderSubjectsInput();
+
+            const weeklyTotal = state.dailyHours * state.studyDays;
+
+            // حساب الوزن النسبي لكل مادة
+            let totalWeight = 0;
+            const enriched = state.subjects.map((subj, idx) => {
+                const remaining = Math.max(0, 100 - subj.coverage);
+                const diffMeta = DIFFICULTY_META[subj.difficulty] || DIFFICULTY_META.medium;
+                let effectiveRemaining = remaining;
+                // إذا كانت المادة 100% وفُعّل خيار المراجعة الخفيفة
+                if (remaining === 0 && state.includeCompletedReview) {
+                    effectiveRemaining = 10;
+                }
+                const weight = effectiveRemaining * diffMeta.weight;
+                totalWeight += weight;
+                return {
+                    ...subj,
+                    remaining,
+                    diffMeta,
+                    weight,
+                    colorClass: CHART_COLORS[idx % CHART_COLORS.length]
+                };
+            });
+
+            calculatedData = enriched.map(item => {
+                const share = totalWeight > 0 ? (item.weight / totalWeight) : 0;
+                const weeklyHours = share * weeklyTotal;
+                const dailyHours = state.studyDays > 0 ? (weeklyHours / state.studyDays) : 0;
+                return {
+                    ...item,
+                    priorityPct: share * 100,
+                    weeklyHours,
+                    dailyHours
+                };
+            });
+
+            updateKPIs(weeklyTotal);
+            renderResultsTable();
+            renderChart();
+            generateWeeklySchedule(false);
+        }
+
+        function updateKPIs(weeklyTotal) {
+            document.getElementById('kpiWeeklyHours').textContent = `${Number(weeklyTotal.toFixed(1))} ساعة`;
+
+            const avgCov = state.subjects.length > 0
+                ? state.subjects.reduce((acc, s) => acc + s.coverage, 0) / state.subjects.length
+                : 0;
+            document.getElementById('kpiAvgCoverage').textContent = `${Math.round(avgCov)}%`;
+
+            // عداد الأيام المتبقية للامتحان
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const exam = new Date(state.examDate + 'T00:00:00');
+            if (!isNaN(exam.getTime())) {
+                const diffDays = Math.ceil((exam - today) / (1000 * 60 * 60 * 24));
+                document.getElementById('kpiDaysLeft').textContent = diffDays > 0 ? `${diffDays} يوم` : (diffDays === 0 ? 'اليوم!' : 'مضى الموعد');
+            } else {
+                document.getElementById('kpiDaysLeft').textContent = '--';
+            }
+
+            // أكثر مادة تحتاج تركيزاً
+            const sorted = [...calculatedData].sort((a, b) => b.weight - a.weight);
+            const top = sorted[0];
+            document.getElementById('kpiTopSubject').textContent = (top && top.weight > 0) ? top.name : 'كل المواد مكتملة 🎉';
+        }
+
+        function renderResultsTable() {
+            const tbody = document.getElementById('resultsTableBody');
+            tbody.innerHTML = '';
+
+            if (calculatedData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">أضف مواد لرؤية توزيع الساعات</td></tr>`;
+                return;
+            }
+
+            const sorted = [...calculatedData].sort((a, b) => b.priorityPct - a.priorityPct);
+
+            sorted.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full ${item.colorClass} shrink-0"></span>
+                            <span>${escapeHtml(item.name)}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 text-center">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${item.remaining === 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700'}">
+                            ${item.remaining}%
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-center font-bold text-brand-700">${item.priorityPct.toFixed(1)}%</td>
+                    <td class="py-3 px-3 text-center font-semibold text-slate-700">${formatHours(item.dailyHours)}</td>
+                    <td class="py-3 px-3 text-center font-extrabold text-brand-900">${formatHours(item.weeklyHours)}</td>
+                    <td class="py-3 px-4">
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div class="${item.colorClass} h-2.5 rounded-full transition-all duration-300" style="width: ${item.coverage}%"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold">${item.coverage}% مكتمل</span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderChart() {
+            const container = document.getElementById('hoursChartContainer');
+            container.innerHTML = '';
+
+            if (calculatedData.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">لا توجد بيانات للعرض</p>`;
+                return;
+            }
+
+            const sorted = [...calculatedData].sort((a, b) => b.weeklyHours - a.weeklyHours);
+            const maxHours = Math.max(...sorted.map(i => i.weeklyHours), 0.1);
+
+            sorted.forEach(item => {
+                const widthPct = (item.weeklyHours / maxHours) * 100;
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <div class="flex items-center justify-between text-xs font-bold mb-1">
+                        <span class="text-slate-700 truncate">${escapeHtml(item.name)}</span>
+                        <span class="text-brand-800 shrink-0 mr-2">${item.weeklyHours.toFixed(1)} س</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden">
+                        <div class="${item.colorClass} h-3.5 rounded-full transition-all duration-300" style="width: ${widthPct}%"></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // توليد الجدول الأسبوعي المقترح بالتنويع بين الصعب والسهل
+        function generateWeeklySchedule(reshuffle = false) {
+            if (reshuffle) {
+                scheduleSeedOffset = (scheduleSeedOffset + 1) % 7;
+                showToast('تم إعادة ترتيب الجدول الأسبوعي');
+            }
+
+            const grid = document.getElementById('weeklyScheduleGrid');
+            grid.innerHTML = '';
+
+            const startTimes = {
+                morning: 5 * 60,     // 5:00 صباحاً
+                afternoon: 14 * 60,  // 2:00 عصراً
+                evening: 19 * 60     // 7:00 مساءً
+            };
+            const periodNames = {
+                morning: 'الفترة الصباحية (أعلى تركيز)',
+                afternoon: 'فترة العصر',
+                evening: 'الفترة المسائية'
+            };
+            const startMin = startTimes[state.focusPeriod] || 5 * 60;
+            document.getElementById('scheduleSubtitle').textContent =
+                `موزّع بالتنويع بين المواد الصعبة والسهلة في ${periodNames[state.focusPeriod] || 'الفترة المختارة'} مع استراحة 10 دقائق بين الجلسات.`;
+
+            // تحضير المواد النشطة ذات الساعات > 0، مرتبة بتناوب (صعب / سهل-متوسط)
+            const active = calculatedData.filter(s => s.weeklyHours >= 0.25);
+            const hardPool = active.filter(s => s.difficulty === 'hard').sort((a, b) => b.priorityPct - a.priorityPct);
+            const lightPool = active.filter(s => s.difficulty !== 'hard').sort((a, b) => b.priorityPct - a.priorityPct);
+
+            // بناء قائمة متناوبة
+            const interleaved = [];
+            let i = 0, j = 0;
+            while (i < hardPool.length || j < lightPool.length) {
+                if (i < hardPool.length) interleaved.push(hardPool[i++]);
+                if (j < lightPool.length) interleaved.push(lightPool[j++]);
+            }
+
+            const studyDaysCount = state.studyDays;
+
+            DAYS_AR.forEach((dayName, dayIdx) => {
+                const isRestDay = dayIdx >= studyDaysCount;
+                const card = document.createElement('div');
+
+                if (isRestDay) {
+                    card.className = 'bg-emerald-50/70 rounded-xl border border-emerald-200 p-4 flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-200/70">
+                                <h3 class="font-extrabold text-emerald-900">${dayName}</h3>
+                                <span class="text-[11px] font-bold bg-emerald-200/80 text-emerald-800 px-2 py-0.5 rounded-full">مراجعة وراحة</span>
+                            </div>
+                            <p class="text-xs text-emerald-800 leading-relaxed">
+                                يوم مخصص للراحة الذهنية، وحل امتحانات سابقة خفيفة أو مراجعة النقاط التي واجهت فيها صعوبة خلال الأسبوع.
+                            </p>
+                        </div>
+                        <div class="mt-4 text-center text-2xl">☕🌿</div>
+                    `;
+                    grid.appendChild(card);
+                    return;
+                }
+
+                // اختيار 3 إلى 4 مواد لليوم الواحد مع تدويرها يومياً لتجنب الملل
+                const sessionsPerDay = Math.min(interleaved.length, state.dailyHours >= 5 ? 4 : 3);
+                const daySubjects = [];
+                if (interleaved.length > 0) {
+                    for (let k = 0; k < sessionsPerDay; k++) {
+                        const pick = interleaved[(dayIdx + k + scheduleSeedOffset) % interleaved.length];
+                        daySubjects.push(pick);
+                    }
+                }
+
+                // توزيع ساعات اليوم على المواد المختارة حسب وزنها النسبي
+                const dayWeightSum = daySubjects.reduce((sum, s) => sum + s.weight, 0);
+                let currentMin = startMin;
+                const breakMins = 10;
+
+                let sessionsHtml = '';
+                if (daySubjects.length === 0) {
+                    sessionsHtml = `<p class="text-xs text-slate-400 py-4 text-center">لا توجد مواد بحاجة لدراسة</p>`;
+                } else {
+                    daySubjects.forEach((subj, idx) => {
+                        const sessionHours = dayWeightSum > 0
+                            ? (subj.weight / dayWeightSum) * state.dailyHours
+                            : state.dailyHours / daySubjects.length;
+                        const durationMins = Math.max(20, Math.round(sessionHours * 60));
+                        const endMin = currentMin + durationMins;
+
+                        sessionsHtml += `
+                            <div class="bg-slate-50 border border-slate-200/70 rounded-lg p-2.5 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full ${subj.colorClass} shrink-0"></span>
+                                        <span class="font-bold text-slate-800 text-xs truncate">${escapeHtml(subj.name)}</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500 block mt-0.5">${formatTime12h(currentMin)} - ${formatTime12h(endMin)}</span>
+                                </div>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border shrink-0 ${subj.diffMeta.badge}">
+                                    ${formatHours(durationMins / 60)}
+                                </span>
+                            </div>
+                        `;
+                        currentMin = endMin + (idx < daySubjects.length - 1 ? breakMins : 0);
+                    });
+                }
+
+                card.className = 'bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                        <h3 class="font-extrabold text-brand-900">${dayName}</h3>
+                        <span class="text-[11px] font-bold bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full">${formatHours(state.dailyHours)}</span>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        ${sessionsHtml}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // نافذة تأكيد إعادة الضبط
+        function openResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            syncSettingsInputs();
+            renderSubjectsInput();
+            recalculateAndRender();
+            closeResetModal();
+            showToast('تمت استعادة القيم الافتراضية');
+        }
+
+        // بدء التشغيل
+        window.onload = function () {
+            syncSettingsInputs();
+            bindSettingsEvents();
+            renderSubjectsInput();
+            recalculateAndRender(false);
+        };
+    </script>
+</body>
+</html>
