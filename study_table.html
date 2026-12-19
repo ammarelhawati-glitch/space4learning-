@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مخطط جدول الدراسة  - فضاء للتعلم</title>
+    <title>مخطط جدول الدراسة - فضاء للتعلم</title>
     <!-- خط Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +106,17 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+    <!-- شريط علوي ثابت للعودة المباشرة إلى الموقع الرئيسي -->
+    <nav class="sticky top-0 z-40 bg-brand-900/95 backdrop-blur-sm border-b border-white/15 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            <a href="https://www.space4learn.com" class="inline-flex items-center gap-2 bg-white text-brand-900 hover:bg-brand-50 font-extrabold px-4 py-1.5 rounded-lg shadow-sm transition text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <span>العودة إلى www.space4learn.com</span>
+            </a>
+            <span class="text-xs sm:text-sm font-semibold text-brand-100 hidden sm:inline">فضاء للتعلم</span>
+        </div>
+    </nav>
+
     <!-- الهيدر الرئيسي -->
     <header class="bg-gradient-to-l from-brand-900 via-brand-800 to-brand-700 text-white shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -173,7 +184,7 @@
                 <!-- تاريخ الامتحان المتوقع -->
                 <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/60">
                     <label for="examDate" class="block text-xs font-bold text-slate-600 mb-1.5">تاريخ الامتحان المتوقع</label>
-                    <input type="date" id="examDate" value="2027-04-28" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <input type="date" id="examDate" value="2027-04-24" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
 
                 <!-- فترة التركيز المفضلة -->
@@ -332,7 +343,7 @@
     </footer>
 
     <!-- نافذة تأكيد إعادة الضبط (بدلاً من confirm) -->
-    <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4 no-print">
+    <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4 no-print">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 text-center">
             <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3">⚠️</div>
             <h3 class="text-lg font-bold text-slate-800 mb-1">إعادة ضبط القيم الافتراضية؟</h3>
@@ -352,7 +363,7 @@
         const DEFAULT_STATE = {
             dailyHours: 5,
             studyDays: 6,
-            examDate: '2027-04-28',
+            examDate: '2027-04-24',
             focusPeriod: 'morning',
             includeCompletedReview: false,
             subjects: [
@@ -833,7 +844,7 @@
                     });
                 }
 
-                card.className = 'bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col';
+                card.className = 'bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col';
                 card.innerHTML = `
                     <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
                         <h3 class="font-extrabold text-brand-900">${dayName}</h3>
