@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-363EYWD4V8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-363EYWD4V8');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space4learn | فضاء للتعلم</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#070b14',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        brand: {
+                            red: '#ef4444',
+                            blue: '#3b82f6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Cosmic Hero Background */
+        .hero-bg {
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 20% 80%, rgba(239, 68, 68, 0.22) 0%, transparent 45%),
+                linear-gradient(135deg, rgba(7, 11, 20, 0.92) 0%, rgba(15, 23, 42, 0.82) 100%),
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Subtle Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Fade In Up Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Card Hover Transition */
+        .lesson-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease;
+        }
+        .lesson-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Filter Pill Active State */
+        .filter-pill.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.45);
+        }
+
+        /* Scrollbar hide for mobile horizontal pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HERO HEADER ==================== -->
+    <header class="hero-bg relative text-white overflow-hidden border-b-4 border-red-500">
+        <!-- Decorative Glowing Orbs -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-red-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="flex flex-col lg:flex-row items-center lg:items-center gap-8 lg:gap-12">
+
+                <!-- Glassmorphic Logo Container -->
+                <div class="animate-float shrink-0 w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_0_45px_rgba(239,68,68,0.28)] flex items-center justify-center p-4 relative group">
+                    <div class="absolute inset-0 rounded-3xl border-2 border-red-500/60 group-hover:border-red-400 transition-colors"></div>
+                    <img
+                        src="logo.png"
+                        alt="Space4learn Logo"
+                        class="w-full h-full object-contain drop-shadow-lg"
+                        onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+                    >
+                    <!-- Elegant SVG Fallback if logo.png is missing -->
+                    <div id="logo-fallback" class="hidden flex-col items-center justify-center text-center">
+                        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-white" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="24" stroke="url(#grad1)" stroke-width="2.5" stroke-dasharray="6 4"/>
+                            <ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-30 32 32)" stroke="#ef4444" stroke-width="2.5"/>
+                            <ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(30 32 32)" stroke="#3b82f6" stroke-width="2.5"/>
+                            <circle cx="32" cy="32" r="6" fill="#ef4444"/>
+                            <defs>
+                                <linearGradient id="grad1" x1="8" y1="8" x2="56" y2="56">
+                                    <stop stop-color="#3b82f6"/>
+                                    <stop offset="1" stop-color="#ef4444"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="text-xs font-extrabold tracking-widest mt-1 text-slate-200">SPACE<span class="text-red-500">4</span>LEARN</span>
+                    </div>
+                </div>
+
+                <!-- Header Text Content -->
+                <div class="text-center lg:text-right flex-1">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-semibold text-blue-200 mb-5">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        منصة الفيزياء التفاعلية • الثالث الثانوي السوداني
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none drop-shadow-md" dir="ltr">
+                        Space<span class="text-red-500">4</span>learn
+                    </h1>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mt-2 leading-tight drop-shadow-md">
+                        فضــاء <span class="text-red-500">لـ</span>لتــعـلم
+                    </h2>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed lg:border-r-4 lg:border-red-500 lg:pr-4 font-medium">
+                        منصة تعليمية متطورة تهدف لتبسيط الفيزياء، وربطها بالنواحي العملية بالمعامل الافتراضية والاختبارات الذكية - ثالث ثانوي سوداني.
+                    </p>
+
+                    <!-- Quick CTA Buttons -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#lessons" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-600/30 transition-all hover:-translate-y-0.5">
+                            <span>استكشف الدروس</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <a href="sudanAIexams.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-l from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold shadow-lg shadow-red-600/30 transition-all hover:-translate-y-0.5">
+                            <span>📝</span>
+                            <span>مركز الامتحانات</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtle Floating Stats Bar -->
+            <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto lg:mx-0">
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-xl sm:text-2xl font-black text-white">15+</div>
+                    <div class="text-xs sm:text-sm text-slate-300 font-medium">درس فيزيائي شامل</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-xl sm:text-2xl font-black text-blue-400">6</div>
+                    <div class="text-xs sm:text-sm text-slate-300 font-medium">محاور رئيسية</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-xl sm:text-2xl font-black text-red-400">AI</div>
+                    <div class="text-xs sm:text-sm text-slate-300 font-medium">اختبارات ذكية</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 text-center">
+                    <div class="text-xl sm:text-2xl font-black text-emerald-400">100%</div>
+                    <div class="text-xs sm:text-sm text-slate-300 font-medium">مجاني ومتاح دائماً</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="lessons" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+
+        <!-- Section Header + Search & Filters -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 mb-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">المقررات والأدوات التعليمية</h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-1">اختر القسم أو ابحث عن الدرس الذي تريد مذاكرته بسهولة</p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-80">
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="ابحث عن درس أو موضوع..."
+                        class="w-full pr-11 pl-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none text-sm font-medium transition-all"
+                    >
+                    <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="filterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button data-filter="all" class="filter-pill active shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all">
+                    الكل <span class="mr-1 opacity-70 text-xs">(17)</span>
+                </button>
+                <button data-filter="optic" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition-all">
+                    💡 البصريات
+                </button>
+                <button data-filter="elec" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-sky-50 hover:border-sky-300 hover:text-sky-700 transition-all">
+                    ⚡ الكهرباء
+                </button>
+                <button data-filter="magnetic" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-purple-50 hover:border-purple-300 hover:text-purple-700 transition-all">
+                    🧲 المغناطيسية
+                </button>
+                <button data-filter="modern" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 transition-all">
+                    ⚛️ الفيزياء الحديثة
+                </button>
+                <button data-filter="motion" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all">
+                    🔄 الحركة والميكانيكا
+                </button>
+                <button data-filter="tools" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 transition-all">
+                    📝 أدوات وامتحانات
+                </button>
+            </div>
+        </div>
+
+        <!-- Lessons Grid -->
+        <div id="lessonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+            <!-- Cards are rendered dynamically via JS to ensure clean filtering & zero duplication -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="text-xl font-bold text-slate-800">لم نجد نتائج مطابقة لبحثك</h3>
+            <p class="text-slate-500 mt-1 text-sm">جرب البحث بكلمة أخرى أو اختر تصنيف "الكل"</p>
+            <button id="resetBtn" class="mt-5 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-colors">
+                إعادة ضبط البحث
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="bg-white border-t border-slate-200 py-16 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 font-bold text-sm mb-3">نحن هنا لمساعدتك</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-3">تواصل معنا</h2>
+            <p class="text-slate-500 max-w-xl mx-auto mb-10 text-sm sm:text-base">
+                هل لديك سؤال أو اقتراح لتطوير المنصة؟ يسعدنا تواصلك معنا عبر البريد الإلكتروني أو واتساب.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <!-- Email Card -->
+                <a href="mailto:info@space4learn.com" class="group bg-slate-50 hover:bg-white rounded-3xl p-8 border border-slate-200/80 hover:border-blue-400 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-100/80 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" class="w-9 h-9 object-contain">
+                    </div>
+                    <h4 class="text-xl font-extrabold text-slate-900 mb-1">البريد الإلكتروني</h4>
+                    <span class="text-blue-600 font-bold text-sm sm:text-base dir-ltr group-hover:underline" dir="ltr">info@space4learn.com</span>
+                </a>
+
+                <!-- WhatsApp Card -->
+                <a href="https://wa.me/249121790640" target="_blank" rel="noopener noreferrer" class="group bg-slate-50 hover:bg-white rounded-3xl p-8 border border-slate-200/80 hover:border-emerald-400 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300 flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-100/80 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="w-9 h-9 object-contain">
+                    </div>
+                    <h4 class="text-xl font-extrabold text-slate-900 mb-1">واتساب</h4>
+                    <span class="text-emerald-600 font-bold text-sm sm:text-base group-hover:underline">WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-space-900 text-slate-300 py-8 border-t-4 border-red-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-bold text-sm sm:text-base">
+                جميع الحقوق محفوظة لمنصة Space<span class="text-red-500">4</span>learn &copy; 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button
+        id="scrollTopBtn"
+        aria-label="العودة للأعلى"
+        class="fixed bottom-6 left-6 w-12 h-12 rounded-2xl bg-space-900 hover:bg-red-600 text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 z-50 border border-white/15"
+    >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Exact original data preserved with category metadata and color-coding
+        const lessonsData = [
+            {
+                title: "مركز الامتحانات",
+                desc: "اختبارات أوراق عمل اختبارات ذكية",
+                link: "sudanAIexams.html",
+                cta: "دخـــول ",
+                icon: "📝",
+                category: "tools",
+                categoryLabel: "مميز • امتحانات",
+                featured: true,
+                topBar: "from-red-600 via-rose-500 to-amber-500",
+                iconBg: "bg-red-50 text-red-600 border-red-100",
+                badge: "bg-red-50 text-red-600",
+                btn: "bg-gradient-to-l from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 shadow-red-500/25"
+            },
+            {
+                title: "الموجات",
+                desc: "الموجات المستعرضة والطولية وخصائصها.",
+                link: "waves.html",
+                cta: "دخول الدرس",
+                icon: "〰️",
+                category: "motion",
+                categoryLabel: "الحركة والموجات",
+                topBar: "from-indigo-500 to-blue-500",
+                iconBg: "bg-indigo-50 text-indigo-600 border-indigo-100",
+                badge: "bg-indigo-50 text-indigo-600",
+                btn: "bg-indigo-600 hover:bg-indigo-500 shadow-indigo-500/20"
+            },
+            {
+                title: "الضوء",
+                desc: "طبيعة الضوء وسلوكه كموجة.",
+                link: "light-nature.html",
+                cta: "دخول الدرس",
+                icon: "💡",
+                category: "optic",
+                categoryLabel: "البصريات",
+                topBar: "from-amber-400 to-orange-500",
+                iconBg: "bg-amber-50 text-amber-600 border-amber-100",
+                badge: "bg-amber-50 text-amber-700",
+                btn: "bg-amber-500 hover:bg-amber-600 shadow-amber-500/20"
+            },
+            {
+                title: "الانكسار",
+                desc: "قانون سنل وتحلل الضوء في المنشور.",
+                link: "refraction.html",
+                cta: "دخول الدرس",
+                icon: "💎",
+                category: "optic",
+                categoryLabel: "البصريات",
+                topBar: "from-amber-400 to-orange-500",
+                iconBg: "bg-amber-50 text-amber-600 border-amber-100",
+                badge: "bg-amber-50 text-amber-700",
+                btn: "bg-amber-500 hover:bg-amber-600 shadow-amber-500/20"
+            },
+            {
+                title: "المرايا الكُرية",
+                desc: "الصور في المرايا المقعرة والمحدبة.",
+                link: "spherical-mirrors.html",
+                cta: "دخول الدرس",
+                icon: "🪞",
+                category: "optic",
+                categoryLabel: "البصريات",
+                topBar: "from-amber-400 to-orange-500",
+                iconBg: "bg-amber-50 text-amber-600 border-amber-100",
+                badge: "bg-amber-50 text-amber-700",
+                btn: "bg-amber-500 hover:bg-amber-600 shadow-amber-500/20"
+            },
+            {
+                title: "العدسات",
+                desc: "انكسار الضوء وتطبيقات العدسات.",
+                link: "lenses.html",
+                cta: "دخول الدرس",
+                icon: "🔍",
+                category: "optic",
+                categoryLabel: "البصريات",
+                topBar: "from-amber-400 to-orange-500",
+                iconBg: "bg-amber-50 text-amber-600 border-amber-100",
+                badge: "bg-amber-50 text-amber-700",
+                btn: "bg-amber-500 hover:bg-amber-600 shadow-amber-500/20"
+            },
+            {
+                title: "البصريات",
+                desc: "التلسكوبات والمجاهر البصرية المتقدمة.",
+                link: "optical-instruments.html",
+                cta: "دخول الدرس",
+                icon: "🔭",
+                category: "optic",
+                categoryLabel: "البصريات",
+                topBar: "from-amber-400 to-orange-500",
+                iconBg: "bg-amber-50 text-amber-600 border-amber-100",
+                badge: "bg-amber-50 text-amber-700",
+                btn: "bg-amber-500 hover:bg-amber-600 shadow-amber-500/20"
+            },
+            {
+                title: "الساكنة",
+                desc: "الشحنات وقانون كولوم والمجال.",
+                link: "static-electricity.html",
+                cta: "دخول الدرس",
+                icon: "⚡",
+                category: "elec",
+                categoryLabel: "الكهرباء",
+                topBar: "from-sky-500 to-blue-600",
+                iconBg: "bg-sky-50 text-sky-600 border-sky-100",
+                badge: "bg-sky-50 text-sky-700",
+                btn: "bg-blue-600 hover:bg-blue-500 shadow-blue-500/20"
+            },
+            {
+                title: "التيارية",
+                desc: "قانون أوم والمقاومة والجهد.",
+                link: "current-electricity.html",
+                cta: "دخول الدرس",
+                icon: "🔋",
+                category: "elec",
+                categoryLabel: "الكهرباء",
+                topBar: "from-sky-500 to-blue-600",
+                iconBg: "bg-sky-50 text-sky-600 border-sky-100",
+                badge: "bg-sky-50 text-sky-700",
+                btn: "bg-blue-600 hover:bg-blue-500 shadow-blue-500/20"
+            },
+            {
+                title: "الدوائر",
+                desc: "توصيل المقاومات وتحليل الدوائر.",
+                link: "electric-circuits.html",
+                cta: "دخول الدرس",
+                icon: "🔌",
+                category: "elec",
+                categoryLabel: "الكهرباء",
+                topBar: "from-sky-500 to-blue-600",
+                iconBg: "bg-sky-50 text-sky-600 border-sky-100",
+                badge: "bg-sky-50 text-sky-700",
+                btn: "bg-blue-600 hover:bg-blue-500 shadow-blue-500/20"
+            },
+            {
+                title: "المغناطيسية",
+                desc: "خطوط الفيض وخصائص المغناطيس.",
+                link: "magnetism.html",
+                cta: "دخول الدرس",
+                icon: "🧲",
+                category: "magnetic",
+                categoryLabel: "المغناطيسية",
+                topBar: "from-purple-500 to-fuchsia-500",
+                iconBg: "bg-purple-50 text-purple-600 border-purple-100",
+                badge: "bg-purple-50 text-purple-700",
+                btn: "bg-purple-600 hover:bg-purple-500 shadow-purple-500/20"
+            },
+            {
+                title: "الأثر المغناطيسي",
+                desc: "تجربة اورستد وقاعدة فليمنج لليد اليسرى",
+                link: "electromagnetism.html",
+                cta: "دخول الدرس",
+                icon: "🌀",
+                category: "magnetic",
+                categoryLabel: "المغناطيسية",
+                topBar: "from-purple-500 to-fuchsia-500",
+                iconBg: "bg-purple-50 text-purple-600 border-purple-100",
+                badge: "bg-purple-50 text-purple-700",
+                btn: "bg-purple-600 hover:bg-purple-500 shadow-purple-500/20"
+            },
+            {
+                title: "الذرة",
+                desc: "تطور النماذج الذرية ومستويات الطاقة.",
+                link: "atomic-structure.html",
+                cta: "دخول الدرس",
+                icon: "⚛️",
+                category: "modern",
+                categoryLabel: "الفيزياء الحديثة",
+                topBar: "from-emerald-500 to-teal-500",
+                iconBg: "bg-emerald-50 text-emerald-600 border-emerald-100",
+                badge: "bg-emerald-50 text-emerald-700",
+                btn: "bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/20"
+            },
+            {
+                title: "الإشعاعات",
+                desc: "النشاط الإشعاعي والتفاعلات النووية.",
+                link: "nuclear-physics.html",
+                cta: "دخول الدرس",
+                icon: "☢️",
+                category: "modern",
+                categoryLabel: "الفيزياء الحديثة",
+                topBar: "from-emerald-500 to-teal-500",
+                iconBg: "bg-emerald-50 text-emerald-600 border-emerald-100",
+                badge: "bg-emerald-50 text-emerald-700",
+                btn: "bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/20"
+            },
+            {
+                title: "الحركة الدائرية",
+                desc: "القوة الجاذبة المركزية وحركة الأجسام.",
+                link: "circular-motion.html",
+                cta: "دخول الدرس",
+                icon: "🔄",
+                category: "motion",
+                categoryLabel: "الحركة والميكانيكا",
+                topBar: "from-indigo-500 to-blue-500",
+                iconBg: "bg-indigo-50 text-indigo-600 border-indigo-100",
+                badge: "bg-indigo-50 text-indigo-600",
+                btn: "bg-indigo-600 hover:bg-indigo-500 shadow-indigo-500/20"
+            },
+            {
+                title: "الحركة التوافقية",
+                desc: "البندول البسيط والاهتزازات والتردد.",
+                link: "SimpleHarmonicMotion.html",
+                cta: "دخول الدرس",
+                icon: "⏳",
+                category: "motion",
+                categoryLabel: "الحركة والميكانيكا",
+                topBar: "from-indigo-500 to-blue-500",
+                iconBg: "bg-indigo-50 text-indigo-600 border-indigo-100",
+                badge: "bg-indigo-50 text-indigo-600",
+                btn: "bg-indigo-600 hover:bg-indigo-500 shadow-indigo-500/20"
+            },
+            {
+                title: "جدول مذاكرة",
+                desc: "نظم جدول مذاكرتك بخياراتك.",
+                link: "study_table.html",
+                cta: "دخول الدرس",
+                icon: "📅",
+                category: "tools",
+                categoryLabel: "أدوات تنظيمية",
+                topBar: "from-rose-500 to-pink-500",
+                iconBg: "bg-rose-50 text-rose-600 border-rose-100",
+                badge: "bg-rose-50 text-rose-700",
+                btn: "bg-rose-600 hover:bg-rose-500 shadow-rose-500/20"
+            }
+        ];
+
+        const grid = document.getElementById('lessonsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-pill');
+        const resetBtn = document.getElementById('resetBtn');
+
+        let currentFilter = 'all';
+
+        // Render Cards Function
+        function renderCards() {
+            const query = searchInput.value.trim().toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = lessonsData.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+                const matchesSearch =
+                    item.title.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query) ||
+                    item.categoryLabel.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((item, index) => {
+                const card = document.createElement('article');
+                card.style.animationDelay = `${index * 40}ms`;
+
+                const ringClass = item.featured
+                    ? 'ring-2 ring-red-500/40 bg-gradient-to-b from-white to-red-50/30 shadow-md shadow-red-500/10'
+                    : 'bg-white border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/70';
+
+                card.className = `lesson-card fade-in-up rounded-2xl overflow-hidden flex flex-col ${ringClass}`;
+
+                card.innerHTML = `
+                    <!-- Top Color Accent Bar -->
+                    <div class="h-1.5 w-full bg-gradient-to-l ${item.topBar}"></div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <!-- Icon & Category Badge Row -->
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-14 h-14 rounded-2xl border ${item.iconBg} flex items-center justify-center text-3xl shadow-inner shrink-0">
+                                ${item.icon}
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${item.badge}">
+                                ${item.categoryLabel}
+                            </span>
+                        </div>
+
+                        <!-- Title & Description -->
+                        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">${item.title}</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed flex-1 mb-5">
+                            ${item.desc}
+                        </p>
+
+                        <!-- Action Button -->
+                        <a href="${item.link}" class="group w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-white font-bold text-sm shadow-md transition-all ${item.btn}">
+                            <span>${item.cta}</span>
+                            <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                            </svg>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Category Pill Click Events
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderCards();
+            });
+        });
+
+        // Search Input Event
+        searchInput.addEventListener('input', renderCards);
+
+        // Reset Button
+        resetBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentFilter = 'all';
+            filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+            renderCards();
+        });
+
+        // Scroll To Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initial Render
+        renderCards();
+    </script>
+</body>
+</html>
