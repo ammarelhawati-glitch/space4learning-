@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكاة المكافئات للوحدات الفيزيائية | www.space4learn.com</title>
+
+  <!-- أيقونة تبويب المتصفح SVG مدمجة للذرة -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040916'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9.5' transform='rotate(-30 32 32)' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9.5' transform='rotate(30 32 32)' fill='none' stroke='%2334d399' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9.5' transform='rotate(90 32 32)' fill='none' stroke='%23facc15' stroke-width='2.5' opacity='0.75'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23facc15'/%3E%3C/svg%3E" />
+
+  <!-- خط Cairo للغة العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              blue: '#38bdf8',
+              gold: '#facc15',
+              green: '#34d399',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #040916;
+      --bg-card: rgba(11, 22, 46, 0.86);
+      --bg-inner: rgba(6, 14, 30, 0.88);
+      --neon-blue: #38bdf8;
+      --neon-gold: #facc15;
+      --neon-green: #34d399;
+      --border-glow: rgba(56, 189, 248, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 84%, rgba(52, 211, 153, 0.12), transparent 42%),
+        radial-gradient(circle at 52% 38%, rgba(250, 204, 21, 0.06), transparent 50%),
+        linear-gradient(160deg, #020611 0%, #071226 52%, #030918 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* منع نسخ النصوص العشوائي */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* السماح بالتحديد والكتابة داخل حقول الإدخال فقط */
+    input, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    /* خلفية النجوم الكونية */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 24px 36px, #e2e8f0, transparent),
+        radial-gradient(1.5px 1.5px at 110px 140px, #38bdf8, transparent),
+        radial-gradient(1px 1px at 220px 68px, #facc15, transparent),
+        radial-gradient(1px 1px at 360px 210px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 490px 110px, #34d399, transparent);
+      background-size: 540px 290px;
+      opacity: 0.32;
+    }
+
+    /* طبقة العلامة المائية المتحركة الخفيفة */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .wm-float {
+      position: absolute;
+      font-size: clamp(1rem, 2.3vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      direction: ltr;
+      color: rgba(56, 189, 248, 0.085);
+      animation: wmDrift1 22s ease-in-out infinite alternate;
+    }
+
+    .wm-float.wm-two {
+      color: rgba(250, 204, 21, 0.065);
+      animation: wmDrift2 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes wmDrift1 {
+      0% { transform: translate(4vw, 10vh) rotate(-18deg); }
+      50% { transform: translate(42vw, 38vh) rotate(-12deg); }
+      100% { transform: translate(16vw, 76vh) rotate(-20deg); }
+    }
+
+    @keyframes wmDrift2 {
+      0% { transform: translate(58vw, 72vh) rotate(-14deg); }
+      50% { transform: translate(20vw, 46vh) rotate(-22deg); }
+      100% { transform: translate(62vw, 14vh) rotate(-15deg); }
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .inner-box {
+      background: var(--bg-inner);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .tab-btn {
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(52, 211, 153, 0.18));
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+      color: #ffffff;
+    }
+
+    .elec-pill.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(250, 204, 21, 0.18));
+      border-color: var(--neon-gold);
+      color: #fef08a;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadePanel 0.32s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .swap-icon {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .swap-btn.rotated .swap-icon {
+      transform: rotate(180deg);
+    }
+
+    .length-marker {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--neon-gold);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.9);
+      transform: translate(50%, -50%);
+      transition: right 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="relative">
+  <!-- خلفية النجوم والعلامات المائية المتحركة -->
+  <div class="stars-layer" aria-hidden="true"></div>
+  <div class="watermark-layer" aria-hidden="true">
+    <div class="wm-float">www.space4learn.com</div>
+    <div class="wm-float wm-two">www.space4learn.com</div>
+  </div>
+
+  <!-- الإطار الرئيسي -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 py-5 sm:py-8">
+
+    <!-- الهيدر -->
+    <header class="glass-card rounded-3xl p-5 sm:p-7 text-center mb-6">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/35 text-xs sm:text-sm font-bold mb-3">
+        <span class="text-sky-300">منصة فضاء للتعلم | فيزياء الشهادة السودانية</span>
+        <span class="text-amber-300" dir="ltr">www.space4learn.com</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-2">
+        محاكاة المكافئات للوحدات الفيزيائية
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl mx-auto">
+        استكشف المكافئات الفيزيائية للوحدات الكهربية، وحوّل بين وحدات الذرة والطاقة والأطوال بالصيغة العلمية فوراً مع خطوات الحل والمقارنة البصرية.
+      </p>
+    </header>
+
+    <!-- أزرار التبويب الرئيسية الأربعة -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" role="tablist" aria-label="أقسام محاكاة المكافئات">
+      <button type="button" class="tab-btn active glass-card rounded-2xl p-3.5 text-center cursor-pointer hover:border-sky-400" data-tab="electric" role="tab" aria-selected="true">
+        <div class="text-xl mb-1">⚡</div>
+        <div class="font-extrabold text-sm sm:text-base">الوحدات الكهربية</div>
+        <div class="text-[11px] sm:text-xs text-sky-300 font-semibold mt-0.5">المكافئات المشتقة والبادئات</div>
+      </button>
+
+      <button type="button" class="tab-btn glass-card rounded-2xl p-3.5 text-center cursor-pointer hover:border-sky-400" data-tab="atomic" role="tab" aria-selected="false">
+        <div class="text-xl mb-1">⚛️</div>
+        <div class="font-extrabold text-sm sm:text-base">الذرة والطاقة النووية</div>
+        <div class="text-[11px] sm:text-xs text-emerald-300 font-semibold mt-0.5">و.ك.ذ ↔ كجم ↔ م.إ.ف ↔ جول</div>
+      </button>
+
+      <button type="button" class="tab-btn glass-card rounded-2xl p-3.5 text-center cursor-pointer hover:border-sky-400" data-tab="energy" role="tab" aria-selected="false">
+        <div class="text-xl mb-1">🔥</div>
+        <div class="font-extrabold text-sm sm:text-base">مكافئات الطاقة</div>
+        <div class="text-[11px] sm:text-xs text-amber-300 font-semibold mt-0.5">جول، إ.ف، إرج، كالوري، ك.و.س</div>
+      </button>
+
+      <button type="button" class="tab-btn glass-card rounded-2xl p-3.5 text-center cursor-pointer hover:border-sky-400" data-tab="length" role="tab" aria-selected="false">
+        <div class="text-xl mb-1">📏</div>
+        <div class="font-extrabold text-sm sm:text-base">مكافئات الأطوال</div>
+        <div class="text-[11px] sm:text-xs text-cyan-300 font-semibold mt-0.5">من المتر حتى الفيرمي</div>
+      </button>
+    </nav>
+
+    <!-- البطاقة التفاعلية الرئيسية -->
+    <main class="glass-card rounded-3xl p-4 sm:p-7 relative overflow-hidden">
+
+      <!-- ============================================================
+           التبويب 1: الوحدات الكهربية
+           ============================================================ -->
+      <section id="panel-electric" class="tab-panel active" role="tabpanel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-sky-300">1) مستكشف مكافئات الوحدات الكهربية المشتقة</h2>
+            <p class="text-xs sm:text-sm text-slate-300">اختر الوحدة لعرض جميع مكافئاتها الفيزيائية والقوانين المرتبطة بها في فيزياء الشهادة السودانية.</p>
+          </div>
+          <button type="button" id="copyElecEquivBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+            📋 نسخ المكافئات
+          </button>
+        </div>
+
+        <!-- أزرار اختيار الوحدات الكهربية -->
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-5" id="elecSelector">
+          <button type="button" class="elec-pill active inner-box rounded-xl py-2.5 px-2 text-center font-bold text-xs sm:text-sm cursor-pointer transition" data-unit="volt">
+            الفولت (V)
+          </button>
+          <button type="button" class="elec-pill inner-box rounded-xl py-2.5 px-2 text-center font-bold text-xs sm:text-sm cursor-pointer transition" data-unit="ampere">
+            الأمبير (A)
+          </button>
+          <button type="button" class="elec-pill inner-box rounded-xl py-2.5 px-2 text-center font-bold text-xs sm:text-sm cursor-pointer transition" data-unit="ohm">
+            الأوم (Ω)
+          </button>
+          <button type="button" class="elec-pill inner-box rounded-xl py-2.5 px-2 text-center font-bold text-xs sm:text-sm cursor-pointer transition" data-unit="watt">
+            الواط (W)
+          </button>
+          <button type="button" class="elec-pill inner-box rounded-xl py-2.5 px-2 text-center font-bold text-xs sm:text-sm cursor-pointer transition" data-unit="coulomb">
+            الكولوم (C)
+          </button>
+          <button type="button" class="elec-pill inner-box rounded-xl py-2.5 px-2 text-center font-bold text-xs sm:text-sm cursor-pointer transition" data-unit="tesla">
+            التسلا (T)
+          </button>
+        </div>
+
+        <!-- بطاقة عرض مكافئات الوحدة المختارة -->
+        <div class="inner-box rounded-2xl p-4 sm:p-5 border-sky-400/35 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 id="elecUnitTitle" class="text-lg sm:text-xl font-black text-amber-300">الفولت (V) — فرق الجهد الكهربائي</h3>
+            <span id="elecBaseFormula" class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold">
+              الكمية: فرق الجهد / القوة الدافعة الكهربية
+            </span>
+          </div>
+          <div id="elecEquivGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- يُملأ ديناميكياً عبر JS -->
+          </div>
+        </div>
+
+        <!-- أداة التحويل السريع للبادئات الكهربائية -->
+        <div class="inner-box rounded-2xl p-4 sm:p-5 border-emerald-400/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-emerald-300">محول البادئات الكهربائية السريع</h3>
+            <select id="elecPrefixQuantity" class="rounded-xl bg-slate-950 border border-sky-400/40 text-slate-100 text-xs sm:text-sm font-bold px-3 py-1.5 outline-none focus:border-amber-300 cursor-pointer">
+              <option value="فولت">فولت (V)</option>
+              <option value="أمبير">أمبير (A)</option>
+              <option value="أوم">أوم (Ω)</option>
+              <option value="واط">واط (W)</option>
+              <option value="كولوم">كولوم (C)</option>
+              <option value="تسلا">تسلا (T)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-center mb-4">
+            <div class="rounded-xl bg-slate-950/90 border border-sky-400/35 p-3.5">
+              <label for="elecPrefixInput" class="block text-xs text-slate-400 font-semibold mb-1.5">القيمة المدخلة</label>
+              <input id="elecPrefixInput" type="text" inputmode="decimal" dir="ltr" value="5" placeholder="مثال: 5 أو 2e-3" class="w-full bg-transparent text-center text-2xl font-extrabold text-white outline-none mb-2" />
+              <select id="elecFromPrefix" class="w-full rounded-lg bg-slate-900 border border-slate-700 text-amber-300 font-bold text-sm px-2.5 py-1.5 outline-none cursor-pointer">
+                <option value="1e3">كيلو (k = 10³)</option>
+                <option value="1">الوحدة الأساسية (1)</option>
+                <option value="1e-3">ملي (m = 10⁻³)</option>
+                <option value="1e-6" selected>مايكرو (μ = 10⁻⁶)</option>
+                <option value="1e-9">نانو (n = 10⁻⁹)</option>
+                <option value="1e-12">بيكو (p = 10⁻¹²)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <button type="button" id="elecSwapBtn" class="swap-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-sky-400 bg-sky-500/20 text-white font-bold text-sm hover:bg-sky-500/30 cursor-pointer transition">
+                <span>عكس</span>
+                <span class="swap-icon">⇄</span>
+              </button>
+              <span id="elecFactorBadge" class="text-xs font-bold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-2.5 py-1 rounded-lg whitespace-nowrap">× 10⁻⁶</span>
+            </div>
+
+            <div class="rounded-xl bg-slate-950/90 border border-emerald-400/35 p-3.5">
+              <div class="text-xs text-slate-400 font-semibold mb-1.5">القيمة الناتجة</div>
+              <div id="elecPrefixResult" dir="ltr" class="text-center text-2xl font-extrabold text-emerald-300 min-h-[36px] flex items-center justify-center mb-2">5 × 10⁻⁶</div>
+              <select id="elecToPrefix" class="w-full rounded-lg bg-slate-900 border border-slate-700 text-emerald-300 font-bold text-sm px-2.5 py-1.5 outline-none cursor-pointer">
+                <option value="1e3">كيلو (k = 10³)</option>
+                <option value="1" selected>الوحدة الأساسية (1)</option>
+                <option value="1e-3">ملي (m = 10⁻³)</option>
+                <option value="1e-6">مايكرو (μ = 10⁻⁶)</option>
+                <option value="1e-9">نانو (n = 10⁻⁹)</option>
+                <option value="1e-12">بيكو (p = 10⁻¹²)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- قيم سريعة وخطوة الحل ونسخ -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-700/60">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs text-slate-400 font-semibold ml-1">قيم سريعة:</span>
+              <button type="button" class="elec-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-sky-400/25 hover:border-sky-300 text-xs font-bold cursor-pointer" data-val="1">1</button>
+              <button type="button" class="elec-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-sky-400/25 hover:border-sky-300 text-xs font-bold cursor-pointer" data-val="2.5">2.5</button>
+              <button type="button" class="elec-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-sky-400/25 hover:border-sky-300 text-xs font-bold cursor-pointer" data-val="5">5</button>
+              <button type="button" class="elec-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-sky-400/25 hover:border-sky-300 text-xs font-bold cursor-pointer" data-val="12">12</button>
+              <button type="button" class="elec-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-sky-400/25 hover:border-sky-300 text-xs font-bold cursor-pointer" data-val="100">100</button>
+            </div>
+            <button type="button" id="copyElecPrefixBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs cursor-pointer transition">
+              📋 نسخ النتيجة
+            </button>
+          </div>
+          <p id="elecPrefixStep" class="mt-3 text-xs sm:text-sm text-slate-300 bg-slate-950/75 rounded-xl px-3.5 py-2 border border-sky-400/20">
+            خطوة الحل: —
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           التبويب 2: وحدات الذرة والطاقة النووية
+           ============================================================ -->
+      <section id="panel-atomic" class="tab-panel" role="tabpanel">
+        <div class="mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-emerald-300">2) مكافئات الكتلة والطاقة في الفيزياء الذرية والنووية</h2>
+          <p class="text-xs sm:text-sm text-slate-300">حوّل فوراً بين وحدة الكتل الذرية (و.ك.ذ)، الكيلوجرام، المليون إلكترون فولت (م.إ.ف)، والجول عبر علاقة أينشتاين <span dir="ltr" class="font-bold text-amber-300">E = mc²</span>.</p>
+        </div>
+
+        <!-- إدخال القيمة واختيار الوحدة المصدر -->
+        <div class="inner-box rounded-2xl p-4 sm:p-5 border-emerald-400/35 mb-5">
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-4 mb-4">
+            <div>
+              <label for="atomicInput" class="block text-xs sm:text-sm font-bold text-slate-300 mb-1.5">أدخل القيمة (يدعم الصيغة العلمية مثل 1.66e-27)</label>
+              <input id="atomicInput" type="text" inputmode="decimal" dir="ltr" value="1" class="w-full rounded-xl bg-slate-950 border border-sky-400/45 focus:border-emerald-300 outline-none px-4 py-2.5 text-center text-2xl font-extrabold text-white" />
+            </div>
+            <div>
+              <label for="atomicSourceUnit" class="block text-xs sm:text-sm font-bold text-slate-300 mb-1.5">الوحدة المصدر</label>
+              <select id="atomicSourceUnit" class="w-full rounded-xl bg-slate-950 border border-sky-400/45 focus:border-emerald-300 outline-none px-4 py-3 text-base font-bold text-amber-300 cursor-pointer">
+                <option value="u">وحدة كتل ذرية (و.ك.ذ)</option>
+                <option value="kg">كيلوجرام (كجم)</option>
+                <option value="mev">مليون إلكترون فولت (م.إ.ف)</option>
+                <option value="j">جول (ج)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400 font-semibold">قيم سريعة:</span>
+              <button type="button" class="atomic-preset px-3 py-1 rounded-lg bg-slate-800 border border-emerald-400/25 hover:border-emerald-300 text-xs font-bold cursor-pointer" data-val="1">1</button>
+              <button type="button" class="atomic-preset px-3 py-1 rounded-lg bg-slate-800 border border-emerald-400/25 hover:border-emerald-300 text-xs font-bold cursor-pointer" data-val="0.005">0.005</button>
+              <button type="button" class="atomic-preset px-3 py-1 rounded-lg bg-slate-800 border border-emerald-400/25 hover:border-emerald-300 text-xs font-bold cursor-pointer" data-val="2">2</button>
+              <button type="button" class="atomic-preset px-3 py-1 rounded-lg bg-slate-800 border border-emerald-400/25 hover:border-emerald-300 text-xs font-bold cursor-pointer" data-val="4">4 (هيليوم)</button>
+              <button type="button" class="atomic-preset px-3 py-1 rounded-lg bg-slate-800 border border-emerald-400/25 hover:border-emerald-300 text-xs font-bold cursor-pointer" data-val="235">235 (يورانيوم)</button>
+            </div>
+            <button type="button" id="copyAtomicBtn" class="px-4 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs sm:text-sm cursor-pointer transition">
+              📋 نسخ جميع المكافئات
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقات المكافئات الذرية الأربع -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5" id="atomicCardsGrid">
+          <div class="inner-box rounded-2xl p-4 border-sky-400/40 text-center">
+            <div class="text-xs font-bold text-sky-300 mb-1">وحدة الكتل الذرية (و.ك.ذ)</div>
+            <div id="atomicOutU" dir="ltr" class="text-xl sm:text-2xl font-black text-white my-2">1</div>
+            <div class="text-[11px] text-slate-400">الكتلة الذرية النسبية</div>
+          </div>
+
+          <div class="inner-box rounded-2xl p-4 border-amber-400/40 text-center">
+            <div class="text-xs font-bold text-amber-300 mb-1">كيلوجرام (كجم)</div>
+            <div id="atomicOutKg" dir="ltr" class="text-xl sm:text-2xl font-black text-white my-2">1.66 × 10⁻²⁷</div>
+            <div class="text-[11px] text-slate-400">1 و.ك.ذ = 1.66 × 10⁻²⁷ كجم</div>
+          </div>
+
+          <div class="inner-box rounded-2xl p-4 border-emerald-400/40 text-center">
+            <div class="text-xs font-bold text-emerald-300 mb-1">مليون إلكترون فولت (م.إ.ف)</div>
+            <div id="atomicOutMev" dir="ltr" class="text-xl sm:text-2xl font-black text-white my-2">931.5</div>
+            <div class="text-[11px] text-slate-400">1 و.ك.ذ ≈ 931.5 م.إ.ف</div>
+          </div>
+
+          <div class="inner-box rounded-2xl p-4 border-cyan-400/40 text-center">
+            <div class="text-xs font-bold text-cyan-300 mb-1">الطاقة بالجول (ج)</div>
+            <div id="atomicOutJ" dir="ltr" class="text-xl sm:text-2xl font-black text-white my-2">1.494 × 10⁻¹⁰</div>
+            <div class="text-[11px] text-slate-400">عبر E = mc²</div>
+          </div>
+        </div>
+
+        <!-- خطوات الحساب بالصيغة العلمية -->
+        <div class="rounded-2xl bg-slate-950/85 border border-sky-400/25 p-4">
+          <h3 class="text-sm font-bold text-amber-300 mb-2">خطوات الحساب بالصيغة العلمية</h3>
+          <div id="atomicSteps" class="text-xs sm:text-sm text-slate-200 space-y-1.5 leading-relaxed"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           التبويب 3: مكافئات الطاقة
+           ============================================================ -->
+      <section id="panel-energy" class="tab-panel" role="tabpanel">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-300">3) محول مكافئات الطاقة المتعدد</h2>
+            <p class="text-xs sm:text-sm text-slate-300">أدخل الطاقة في أي وحدة لتظهر قيمتها المكافئة في جميع وحدات الطاقة في آنٍ واحد.</p>
+          </div>
+          <!-- مفتاح التبديل بين ثابت المنهج والثابت الدقيق -->
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400/10 border border-amber-400/40 text-xs sm:text-sm font-bold text-amber-200 cursor-pointer">
+            <input type="checkbox" id="energyExactToggle" class="accent-amber-400 w-4 h-4 cursor-pointer" />
+            <span>الثابت الدقيق (1.602176634 × 10⁻¹⁹)</span>
+          </label>
+        </div>
+
+        <div class="inner-box rounded-2xl p-4 sm:p-5 border-amber-400/35 mb-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="energyInput" class="block text-xs sm:text-sm font-bold text-slate-300 mb-1.5">القيمة المدخلة (يدعم الصيغة العلمية مثل 3.2e-19)</label>
+              <input id="energyInput" type="text" inputmode="decimal" dir="ltr" value="1" class="w-full rounded-xl bg-slate-950 border border-amber-400/45 focus:border-amber-300 outline-none px-4 py-2.5 text-center text-2xl font-extrabold text-white" />
+            </div>
+            <div>
+              <label for="energySourceUnit" class="block text-xs sm:text-sm font-bold text-slate-300 mb-1.5">الوحدة المصدر</label>
+              <select id="energySourceUnit" class="w-full rounded-xl bg-slate-950 border border-amber-400/45 focus:border-amber-300 outline-none px-4 py-3 text-base font-bold text-amber-300 cursor-pointer">
+                <option value="j">الجول (ج)</option>
+                <option value="ev">الإلكترون فولت (إ.ف)</option>
+                <option value="kev">الكيلو إلكترون فولت (ك.إ.ف)</option>
+                <option value="mev">المليون إلكترون فولت (م.إ.ف)</option>
+                <option value="erg">الإرج (erg)</option>
+                <option value="cal">السعرة الحرارية (كالوري)</option>
+                <option value="kwh">الكيلوواط ساعة (ك.و.س)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400 font-semibold">قيم سريعة:</span>
+              <button type="button" class="energy-preset px-3 py-1 rounded-lg bg-slate-800 border border-amber-400/25 hover:border-amber-300 text-xs font-bold cursor-pointer" data-val="1">1</button>
+              <button type="button" class="energy-preset px-3 py-1 rounded-lg bg-slate-800 border border-amber-400/25 hover:border-amber-300 text-xs font-bold cursor-pointer" data-val="10">10</button>
+              <button type="button" class="energy-preset px-3 py-1 rounded-lg bg-slate-800 border border-amber-400/25 hover:border-amber-300 text-xs font-bold cursor-pointer" data-val="100">100</button>
+              <button type="button" class="energy-preset px-3 py-1 rounded-lg bg-slate-800 border border-amber-400/25 hover:border-amber-300 text-xs font-bold cursor-pointer" data-val="1e-19">10⁻¹⁹</button>
+              <button type="button" class="energy-preset px-3 py-1 rounded-lg bg-slate-800 border border-amber-400/25 hover:border-amber-300 text-xs font-bold cursor-pointer" data-val="3.6e6">3.6 × 10⁶</button>
+            </div>
+            <button type="button" id="copyEnergyBtn" class="px-4 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs sm:text-sm cursor-pointer transition">
+              📋 نسخ المكافئات
+            </button>
+          </div>
+        </div>
+
+        <!-- شبكة بطاقات الطاقة الـ 7 -->
+        <div id="energyCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 mb-4">
+          <!-- تُملأ ديناميكياً عبر JS -->
+        </div>
+
+        <p id="energyStepNote" class="text-xs sm:text-sm text-slate-300 bg-slate-950/80 rounded-xl px-4 py-2.5 border border-amber-400/20"></p>
+      </section>
+
+      <!-- ============================================================
+           التبويب 4: مكافئات الأطوال
+           ============================================================ -->
+      <section id="panel-length" class="tab-panel" role="tabpanel">
+        <div class="mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-cyan-300">4) محول مكافئات الأطوال من الماكرو إلى النووي</h2>
+          <p class="text-xs sm:text-sm text-slate-300">شاهد قيمة الطول المدخل في جميع السلالم من المتر وحتى الفيرمي (الفمتومتر) مع مؤشر لوغاريتمي وأمثلة فيزيائية تلقائية.</p>
+        </div>
+
+        <div class="inner-box rounded-2xl p-4 sm:p-5 border-cyan-400/35 mb-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="lengthInput" class="block text-xs sm:text-sm font-bold text-slate-300 mb-1.5">القيمة المدخلة (يدعم الصيغة العلمية مثل 5e-10)</label>
+              <input id="lengthInput" type="text" inputmode="decimal" dir="ltr" value="1" class="w-full rounded-xl bg-slate-950 border border-cyan-400/45 focus:border-cyan-300 outline-none px-4 py-2.5 text-center text-2xl font-extrabold text-white" />
+            </div>
+            <div>
+              <label for="lengthSourceUnit" class="block text-xs sm:text-sm font-bold text-slate-300 mb-1.5">الوحدة المصدر</label>
+              <select id="lengthSourceUnit" class="w-full rounded-xl bg-slate-950 border border-cyan-400/45 focus:border-cyan-300 outline-none px-4 py-3 text-base font-bold text-cyan-300 cursor-pointer">
+                <option value="m">متر (م)</option>
+                <option value="cm">سنتمتر (سم = 10⁻² م)</option>
+                <option value="mm">مليمتر (مم = 10⁻³ م)</option>
+                <option value="um">ميكرومتر (μm = 10⁻⁶ م)</option>
+                <option value="nm">نانومتر (nm = 10⁻⁹ م)</option>
+                <option value="A" selected>أنجستروم (Å = 10⁻¹⁰ م)</option>
+                <option value="fm">فيرمي / فمتومتر (fm = 10⁻¹⁵ م)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400 font-semibold">أمثلة جاهزة:</span>
+              <button type="button" class="len-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-cyan-400/25 hover:border-cyan-300 text-xs font-bold cursor-pointer" data-val="5" data-unit="fm">نواة (5 fm)</button>
+              <button type="button" class="len-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-cyan-400/25 hover:border-cyan-300 text-xs font-bold cursor-pointer" data-val="0.53" data-unit="A">ذرة H (0.53 Å)</button>
+              <button type="button" class="len-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-cyan-400/25 hover:border-cyan-300 text-xs font-bold cursor-pointer" data-val="550" data-unit="nm">ضوء مرئي (550 nm)</button>
+              <button type="button" class="len-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-cyan-400/25 hover:border-cyan-300 text-xs font-bold cursor-pointer" data-val="0.1" data-unit="mm">سمك ورقة (0.1 mm)</button>
+              <button type="button" class="len-preset px-2.5 py-1 rounded-lg bg-slate-800 border border-cyan-400/25 hover:border-cyan-300 text-xs font-bold cursor-pointer" data-val="1" data-unit="m">1 متر</button>
+            </div>
+            <button type="button" id="copyLengthBtn" class="px-4 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs sm:text-sm cursor-pointer transition">
+              📋 نسخ المكافئات
+            </button>
+          </div>
+        </div>
+
+        <!-- المقياس اللوغاريتمي البصري المتحرك -->
+        <div class="inner-box rounded-2xl p-4 sm:p-5 mb-5 border-amber-400/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs sm:text-sm font-bold">
+            <span class="text-sky-300">المقياس اللوغاريتمي للسلم الطولي (من 10⁻¹⁵ م إلى 10⁰ م)</span>
+            <span id="lengthComparisonBadge" class="text-amber-300">مقارنة فيزيائية: قريب من حجم الذرة</span>
+          </div>
+          <div class="relative h-3.5 rounded-full bg-gradient-to-l from-sky-500/40 via-emerald-500/40 to-amber-400/40 border border-slate-400/30 mx-2 my-6">
+            <div id="lengthMarker" class="length-marker" style="right: 33%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] sm:text-xs font-bold text-slate-400" dir="ltr">
+            <span>1 m (10⁰)</span>
+            <span>1 mm (10⁻³)</span>
+            <span>1 μm (10⁻⁶)</span>
+            <span>1 nm (10⁻⁹)</span>
+            <span>1 fm (10⁻¹⁵)</span>
+          </div>
+          <p id="lengthExampleText" class="mt-3 text-xs sm:text-sm text-emerald-200 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-3.5 py-2"></p>
+        </div>
+
+        <!-- بطاقات الأطوال الـ 7 -->
+        <div id="lengthCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          <!-- تُملأ ديناميكياً عبر JS -->
+        </div>
+      </section>
+
+      <!-- العلامة المائية الثابتة أسفل البطاقة -->
+      <div class="mt-6 pt-3 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span>منصة فضاء للتعلم — فيزياء الشهادة السودانية</span>
+        <span class="font-extrabold tracking-wide text-sky-300/60" dir="ltr">www.space4learn.com</span>
+      </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="text-center text-xs sm:text-sm text-slate-400 mt-6">
+      جميع الحقوق محفوظة © منصة فضاء للتعلم —
+      <a href="https://www.space4learn.com" target="_blank" rel="noopener" class="text-sky-300 font-bold hover:underline" dir="ltr">www.space4learn.com</a>
+    </footer>
+  </div>
+
+  <!-- إشعار تأكيد النسخ (Toast) -->
+  <div id="toast" class="toast-msg px-5 py-2.5 rounded-full bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg">
+    تم النسخ بنجاح ✓
+  </div>
+
+  <script>
+    // ============================================================
+    // أدوات مساعدة عامة: الصيغة العلمية والنسخ والإشعار
+    // ============================================================
+    const SUPERS = {
+      '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³',
+      '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
+    };
+
+    function toSup(n) {
+      return String(n).split('').map(c => SUPERS[c] || c).join('');
+    }
+
+    function fmtSci(val) {
+      if (!Number.isFinite(val)) return '—';
+      if (val === 0) return '0';
+      const abs = Math.abs(val);
+      if (abs >= 0.001 && abs < 1e5) {
+        return Number(val.toPrecision(6)).toString();
+      }
+      const [mRaw, eRaw] = val.toExponential(4).split('e');
+      const m = parseFloat(mRaw).toString();
+      const e = parseInt(eRaw, 10);
+      return `${m} × 10${toSup(e)}`;
+    }
+
+    function parseNum(str) {
+      const cleaned = String(str || '').trim().replace(/،/g, '.').replace(/,/g, '').replace(/×/g, '*');
+      if (!cleaned) return NaN;
+      return Number(cleaned);
+    }
+
+    const toastEl = document.getElementById('toast');
+    function showToast(msg = 'تم النسخ بنجاح ✓') {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function copyText(text) {
+      if (!text) return;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('تم نسخ النتيجة بنجاح ✓');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // منع القائمة اليمنى لحماية المحتوى
+    document.addEventListener('contextmenu', e => {
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
+        e.preventDefault();
+      }
+    });
+
+    // ============================================================
+    // التنقل بين التبويبات الرئيسية الأربعة
+    // ============================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === `panel-${target}`));
+      });
+    });
+
+    // ============================================================
+    // التبويب 1: الوحدات الكهربية ومكافئاتها + محول البادئات
+    // ============================================================
+    const ELEC_DATA = {
+      volt: {
+        title: 'الفولت (V) — فرق الجهد الكهربائي',
+        quantity: 'فرق الجهد / القوة الدافعة الكهربية',
+        equivalents: [
+          { expr: 'جول / كولوم', formula: 'V = W / q' },
+          { expr: 'واط / أمبير', formula: 'V = P / I' },
+          { expr: 'أمبير × أوم', formula: 'V = I × R' }
+        ]
+      },
+      ampere: {
+        title: 'الأمبير (A) — شدة التيار الكهربائي',
+        quantity: 'شدة التيار الكهربائي',
+        equivalents: [
+          { expr: 'كولوم / ثانية', formula: 'I = q / t' },
+          { expr: 'فولت / أوم', formula: 'I = V / R' },
+          { expr: 'واط / فولت', formula: 'I = P / V' }
+        ]
+      },
+      ohm: {
+        title: 'الأوم (Ω) — المقاومة الكهربائية',
+        quantity: 'المقاومة الكهربائية',
+        equivalents: [
+          { expr: 'فولت / أمبير', formula: 'R = V / I' },
+          { expr: 'واط / أمبير²', formula: 'R = P / I²' },
+          { expr: 'جول·ثانية / كولوم²', formula: 'R = W·t / q²' }
+        ]
+      },
+      watt: {
+        title: 'الواط (W) — القدرة الكهربائية',
+        quantity: 'القدرة (معدل بذل الشغل)',
+        equivalents: [
+          { expr: 'جول / ثانية', formula: 'P = W / t' },
+          { expr: 'فولت × أمبير', formula: 'P = V × I' },
+          { expr: 'أمبير² × أوم', formula: 'P = I² × R' },
+          { expr: 'فولت² / أوم', formula: 'P = V² / R' }
+        ]
+      },
+      coulomb: {
+        title: 'الكولوم (C) — الشحنة الكهربائية',
+        quantity: 'كمية الشحنة الكهربائية',
+        equivalents: [
+          { expr: 'أمبير × ثانية', formula: 'q = I × t' },
+          { expr: 'جول / فولت', formula: 'q = W / V' }
+        ]
+      },
+      tesla: {
+        title: 'التسلا (T) — كثافة الفيض المغناطيسي',
+        quantity: 'شدة المجال المغناطيسي (B)',
+        equivalents: [
+          { expr: 'نيوتن / (أمبير·متر)', formula: 'B = F / (I·L)' },
+          { expr: 'ويبر / متر²', formula: 'B = Φ / A' }
+        ]
+      }
+    };
+
+    let currentElecUnit = 'volt';
+    const elecTitleEl = document.getElementById('elecUnitTitle');
+    const elecBaseEl = document.getElementById('elecBaseFormula');
+    const elecGridEl = document.getElementById('elecEquivGrid');
+
+    function renderElecUnit() {
+      const info = ELEC_DATA[currentElecUnit];
+      elecTitleEl.textContent = info.title;
+      elecBaseEl.textContent = `الكمية: ${info.quantity}`;
+      elecGridEl.innerHTML = info.equivalents.map(eq => `
+        <div class="rounded-xl bg-slate-950/90 border border-sky-400/25 p-3.5 text-center hover:border-amber-300/50 transition">
+          <div class="text-base sm:text-lg font-extrabold text-white mb-1">${eq.expr}</div>
+          <div dir="ltr" class="text-xs font-bold text-amber-300 bg-amber-400/10 inline-block px-2.5 py-0.5 rounded-full">${eq.formula}</div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.elec-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.elec-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentElecUnit = btn.dataset.unit;
+        renderElecUnit();
+      });
+    });
+
+    document.getElementById('copyElecEquivBtn').addEventListener('click', () => {
+      const info = ELEC_DATA[currentElecUnit];
+      const text = `${info.title}:\n` + info.equivalents.map(e => `= ${e.expr} (${e.formula})`).join('\n');
+      copyText(text);
+    });
+
+    // محول البادئات الكهربائية
+    const elecPrefixInput = document.getElementById('elecPrefixInput');
+    const elecFromPrefix = document.getElementById('elecFromPrefix');
+    const elecToPrefix = document.getElementById('elecToPrefix');
+    const elecPrefixQty = document.getElementById('elecPrefixQuantity');
+    const elecPrefixResult = document.getElementById('elecPrefixResult');
+    const elecFactorBadge = document.getElementById('elecFactorBadge');
+    const elecPrefixStep = document.getElementById('elecPrefixStep');
+    const elecSwapBtn = document.getElementById('elecSwapBtn');
+    let lastElecPrefixText = '';
+
+    function updateElecPrefix() {
+      const val = parseNum(elecPrefixInput.value);
+      const fromF = Number(elecFromPrefix.value);
+      const toF = Number(elecToPrefix.value);
+      const ratio = fromF / toF;
+      const qty = elecPrefixQty.value;
+      const fromLabel = elecFromPrefix.options[elecFromPrefix.selectedIndex].text.split('(')[0].trim();
+      const toLabel = elecToPrefix.options[elecToPrefix.selectedIndex].text.split('(')[0].trim();
+      const exp = Math.round(Math.log10(ratio));
+      elecFactorBadge.textContent = exp === 0 ? '× 1' : `× 10${toSup(exp)}`;
+
+      if (!Number.isFinite(val)) {
+        elecPrefixResult.textContent = '—';
+        elecPrefixStep.textContent = 'خطوة الحل: يرجى إدخال رقم صحيح.';
+        lastElecPrefixText = '';
+        return;
+      }
+
+      const res = val * ratio;
+      const fIn = fmtSci(val);
+      const fRes = fmtSci(res);
+      elecPrefixResult.textContent = fRes;
+      elecPrefixStep.innerHTML = `خطوة الحل: <span dir="ltr" class="font-bold text-white">${fIn} × 10${toSup(exp)} = ${fRes}</span> — النتيجة: <strong class="text-emerald-300">${fIn} ${fromLabel} ${qty} = ${fRes} ${toLabel} ${qty}</strong>`;
+      lastElecPrefixText = `${fIn} ${fromLabel} ${qty} = ${fRes} ${toLabel} ${qty}`;
+    }
+
+    [elecPrefixInput, elecFromPrefix, elecToPrefix, elecPrefixQty].forEach(el => {
+      el.addEventListener('input', updateElecPrefix);
+      el.addEventListener('change', updateElecPrefix);
+    });
+
+    elecSwapBtn.addEventListener('click', () => {
+      const tmp = elecFromPrefix.value;
+      elecFromPrefix.value = elecToPrefix.value;
+      elecToPrefix.value = tmp;
+      elecSwapBtn.classList.toggle('rotated');
+      updateElecPrefix();
+    });
+
+    document.querySelectorAll('.elec-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        elecPrefixInput.value = btn.dataset.val;
+        updateElecPrefix();
+      });
+    });
+
+    document.getElementById('copyElecPrefixBtn').addEventListener('click', () => copyText(lastElecPrefixText));
+
+    renderElecUnit();
+    updateElecPrefix();
+
+    // ============================================================
+    // التبويب 2: وحدات الذرة والطاقة النووية (و.ك.ذ ↔ كجم ↔ م.إ.ف ↔ جول)
+    // ============================================================
+    const U_TO_KG = 1.66e-27;
+    const U_TO_MEV = 931.5;
+    const MEV_TO_J = 1.6e-13; // 1 MeV = 10^6 eV * 1.6e-19 J/eV = 1.6e-13 J
+
+    const atomicInput = document.getElementById('atomicInput');
+    const atomicSrc = document.getElementById('atomicSourceUnit');
+    const atomicOutU = document.getElementById('atomicOutU');
+    const atomicOutKg = document.getElementById('atomicOutKg');
+    const atomicOutMev = document.getElementById('atomicOutMev');
+    const atomicOutJ = document.getElementById('atomicOutJ');
+    const atomicSteps = document.getElementById('atomicSteps');
+    let lastAtomicText = '';
+
+    function updateAtomic() {
+      const val = parseNum(atomicInput.value);
+      const src = atomicSrc.value;
+      if (!Number.isFinite(val)) {
+        [atomicOutU, atomicOutKg, atomicOutMev, atomicOutJ].forEach(el => el.textContent = '—');
+        atomicSteps.innerHTML = 'يرجى إدخال قيمة رقمية صالحة.';
+        lastAtomicText = '';
+        return;
+      }
+
+      let uVal = 0;
+      if (src === 'u') uVal = val;
+      else if (src === 'kg') uVal = val / U_TO_KG;
+      else if (src === 'mev') uVal = val / U_TO_MEV;
+      else if (src === 'j') uVal = (val / MEV_TO_J) / U_TO_MEV;
+
+      const kgVal = uVal * U_TO_KG;
+      const mevVal = uVal * U_TO_MEV;
+      const jVal = mevVal * MEV_TO_J;
+
+      atomicOutU.textContent = fmtSci(uVal);
+      atomicOutKg.textContent = fmtSci(kgVal);
+      atomicOutMev.textContent = fmtSci(mevVal);
+      atomicOutJ.textContent = fmtSci(jVal);
+
+      atomicSteps.innerHTML = `
+        <div>• الكتلة بالكيلوجرام: <span dir="ltr" class="text-amber-300 font-bold">${fmtSci(uVal)} × 1.66 × 10⁻²⁷ = ${fmtSci(kgVal)} kg</span></div>
+        <div>• الطاقة المكافئة بالمليون إلكترون فولت: <span dir="ltr" class="text-emerald-300 font-bold">${fmtSci(uVal)} × 931.5 = ${fmtSci(mevVal)} MeV</span></div>
+        <div>• الطاقة بالجول (<span dir="ltr">E = mc²</span>): <span dir="ltr" class="text-cyan-300 font-bold">${fmtSci(mevVal)} × 1.6 × 10⁻¹³ = ${fmtSci(jVal)} J</span></div>
+      `;
+
+      lastAtomicText = `مكافئات ${fmtSci(val)} (${atomicSrc.options[atomicSrc.selectedIndex].text}):\n${fmtSci(uVal)} و.ك.ذ = ${fmtSci(kgVal)} كجم = ${fmtSci(mevVal)} م.إ.ف = ${fmtSci(jVal)} جول`;
+    }
+
+    atomicInput.addEventListener('input', updateAtomic);
+    atomicSrc.addEventListener('change', updateAtomic);
+    document.querySelectorAll('.atomic-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        atomicInput.value = btn.dataset.val;
+        atomicSrc.value = 'u';
+        updateAtomic();
+      });
+    });
+    document.getElementById('copyAtomicBtn').addEventListener('click', () => copyText(lastAtomicText));
+    updateAtomic();
+
+    // ============================================================
+    // التبويب 3: مكافئات الطاقة
+    // ============================================================
+    const energyInput = document.getElementById('energyInput');
+    const energySrc = document.getElementById('energySourceUnit');
+    const energyExactToggle = document.getElementById('energyExactToggle');
+    const energyGrid = document.getElementById('energyCardsGrid');
+    const energyStepNote = document.getElementById('energyStepNote');
+    let lastEnergyText = '';
+
+    function getEnergyUnits() {
+      const eCharge = energyExactToggle.checked ? 1.602176634e-19 : 1.6e-19;
+      return [
+        { key: 'j', name: 'الجول (ج)', toJ: 1, hint: 'الوحدة الدولية للطاقة' },
+        { key: 'ev', name: 'الإلكترون فولت (إ.ف)', toJ: eCharge, hint: energyExactToggle.checked ? '1 إ.ف = 1.602176634 × 10⁻¹⁹ ج' : '1 إ.ف = 1.6 × 10⁻¹⁹ ج' },
+        { key: 'kev', name: 'كيلو إلكترون فولت (ك.إ.ف)', toJ: eCharge * 1e3, hint: '1 ك.إ.ف = 10³ إ.ف' },
+        { key: 'mev', name: 'مليون إلكترون فولت (م.إ.ف)', toJ: eCharge * 1e6, hint: '1 م.إ.ف = 10⁶ إ.ف' },
+        { key: 'erg', name: 'الإرج (erg)', toJ: 1e-7, hint: '1 جول = 10⁷ إرج' },
+        { key: 'cal', name: 'السعرة الحرارية (كالوري)', toJ: 4.184, hint: '1 كالوري = 4.184 جول' },
+        { key: 'kwh', name: 'الكيلوواط ساعة (ك.و.س)', toJ: 3.6e6, hint: '1 ك.و.س = 3.6 × 10⁶ جول' }
+      ];
+    }
+
+    function updateEnergy() {
+      const val = parseNum(energyInput.value);
+      const srcKey = energySrc.value;
+      const units = getEnergyUnits();
+      const srcObj = units.find(u => u.key === srcKey);
+
+      if (!Number.isFinite(val)) {
+        energyGrid.innerHTML = '';
+        energyStepNote.textContent = 'يرجى إدخال قيمة رقمية صالحة.';
+        lastEnergyText = '';
+        return;
+      }
+
+      const joules = val * srcObj.toJ;
+      const lines = [];
+      energyGrid.innerHTML = units.map(u => {
+        const converted = joules / u.toJ;
+        const f = fmtSci(converted);
+        const isSrc = u.key === srcKey;
+        lines.push(`${u.name}: ${f}`);
+        return `
+          <div class="inner-box rounded-2xl p-3.5 text-center ${isSrc ? 'border-amber-400/70 bg-amber-400/5' : 'border-sky-400/25'}">
+            <div class="text-xs font-bold ${isSrc ? 'text-amber-300' : 'text-sky-300'} mb-1">${u.name}</div>
+            <div dir="ltr" class="text-lg sm:text-xl font-black text-white my-1.5 break-words">${f}</div>
+            <div class="text-[11px] text-slate-400">${u.hint}</div>
+          </div>
+        `;
+      }).join('');
+
+      energyStepNote.innerHTML = `الأساس المستخدم: <strong class="text-amber-300">${energyExactToggle.checked ? 'الثابت الدقيق (1.602176634 × 10⁻¹⁹ ج)' : 'ثابت المنهج (1.6 × 10⁻¹⁹ ج)'}</strong> — القيمة بالجول: <span dir="ltr" class="font-bold text-emerald-300">${fmtSci(joules)} J</span>`;
+      lastEnergyText = `مكافئات الطاقة لـ ${fmtSci(val)} ${srcObj.name}:\n` + lines.join('\n');
+    }
+
+    [energyInput, energySrc, energyExactToggle].forEach(el => {
+      el.addEventListener('input', updateEnergy);
+      el.addEventListener('change', updateEnergy);
+    });
+    document.querySelectorAll('.energy-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        energyInput.value = btn.dataset.val;
+        updateEnergy();
+      });
+    });
+    document.getElementById('copyEnergyBtn').addEventListener('click', () => copyText(lastEnergyText));
+    updateEnergy();
+
+    // ============================================================
+    // التبويب 4: مكافئات الأطوال + المقياس اللوغاريتمي والأمثلة الفيزيائية
+    // ============================================================
+    const LENGTH_UNITS = [
+      { key: 'm', name: 'متر (م)', toM: 1, hint: 'الوحدة الدولية للطول' },
+      { key: 'cm', name: 'سنتمتر (سم)', toM: 1e-2, hint: '10⁻² م' },
+      { key: 'mm', name: 'مليمتر (مم)', toM: 1e-3, hint: '10⁻³ م' },
+      { key: 'um', name: 'ميكرومتر (μm)', toM: 1e-6, hint: '10⁻⁶ م' },
+      { key: 'nm', name: 'نانومتر (nm)', toM: 1e-9, hint: '10⁻⁹ م' },
+      { key: 'A', name: 'أنجستروم (Å)', toM: 1e-10, hint: '10⁻¹⁰ م' },
+      { key: 'fm', name: 'فيرمي / فمتومتر (fm)', toM: 1e-15, hint: '10⁻¹⁵ م' }
+    ];
+
+    const lengthInput = document.getElementById('lengthInput');
+    const lengthSrc = document.getElementById('lengthSourceUnit');
+    const lengthGrid = document.getElementById('lengthCardsGrid');
+    const lengthMarker = document.getElementById('lengthMarker');
+    const lengthBadge = document.getElementById('lengthComparisonBadge');
+    const lengthExample = document.getElementById('lengthExampleText');
+    let lastLengthText = '';
+
+    function getPhysicalComparison(meters) {
+      if (meters <= 0 || !Number.isFinite(meters)) return { badge: '—', text: 'أدخل قيمة موجبة للمقارنة الفيزيائية.' };
+      if (meters < 1e-13) return { badge: 'المقياس النووي (الفيرمي)', text: 'مثال: يقارب نصف قطر النواة الذرية (حوالي 1 إلى 10 فيرمي / فمتومتر).' };
+      if (meters < 5e-11) return { badge: 'أصغر من ذرة الهيدروجين', text: 'مثال: أقصر من نصف قطر ذرة الهيدروجين (0.53 أنجستروم).' };
+      if (meters < 5e-9) return { badge: 'المقياس الذري والجزيئي', text: 'مثال: يقارب قطر ذرة الهيدروجين (≈ 1 أنجستروم) أو قطر الجزيئات الصغيرة.' };
+      if (meters < 1e-6) return { badge: 'مقياس الضوء المرئي والنانوتكنولوجي', text: 'مثال: ضمن نطاق طول موجة الضوء المرئي (400 – 700 نانومتر).' };
+      if (meters < 5e-5) return { badge: 'مقياس الخلايا الحية', text: 'مثال: يقارب حجم البكتيريا أو خلايا الدم الحمراء (≈ 7 ميكرومتر).' };
+      if (meters < 1e-3) return { badge: 'مقياس الأشياء الدقيقة جداً', text: 'مثال: يقارب سمك شعرة الإنسان (≈ 0.07 مم) أو سمك ورقة (≈ 0.1 مم).' };
+      if (meters < 0.1) return { badge: 'المقياس اليومي الصغير', text: 'مثال: يقارب قطر عملة معدنية أو طول حبة قمح.' };
+      return { badge: 'المقياس العياني (الماكرو)', text: 'مثال: طول ملموس يمكن قياسه بالمسطرة أو شريط القياس مباشرةً.' };
+    }
+
+    function updateLength() {
+      const val = parseNum(lengthInput.value);
+      const srcKey = lengthSrc.value;
+      const srcObj = LENGTH_UNITS.find(u => u.key === srcKey);
+
+      if (!Number.isFinite(val)) {
+        lengthGrid.innerHTML = '';
+        lengthExample.textContent = 'يرجى إدخال قيمة رقمية صالحة.';
+        lastLengthText = '';
+        return;
+      }
+
+      const meters = val * srcObj.toM;
+      const absM = Math.abs(meters);
+      const logVal = absM > 0 ? Math.log10(absM) : -15;
+      // ربط المجال اللوغاريتمي [0 .. -15] بنسبة [0% .. 100%] من اليمين
+      const clamped = Math.max(-15, Math.min(0, logVal));
+      const rightPct = ((-clamped) / 15) * 100;
+      lengthMarker.style.right = `${rightPct.toFixed(1)}%`;
+
+      const comp = getPhysicalComparison(absM);
+      lengthBadge.textContent = `المقياس: ${comp.badge}`;
+      lengthExample.textContent = comp.text;
+
+      const lines = [];
+      lengthGrid.innerHTML = LENGTH_UNITS.map(u => {
+        const converted = meters / u.toM;
+        const f = fmtSci(converted);
+        const isSrc = u.key === srcKey;
+        lines.push(`${u.name}: ${f}`);
+        return `
+          <div class="inner-box rounded-2xl p-3.5 text-center ${isSrc ? 'border-cyan-300 bg-cyan-500/10' : 'border-sky-400/25'}">
+            <div class="text-xs font-bold ${isSrc ? 'text-amber-300' : 'text-cyan-300'} mb-1">${u.name}</div>
+            <div dir="ltr" class="text-lg sm:text-xl font-black text-white my-1.5 break-words">${f}</div>
+            <div class="text-[11px] text-slate-400">${u.hint}</div>
+          </div>
+        `;
+      }).join('');
+
+      lastLengthText = `مكافئات الطول لـ ${fmtSci(val)} ${srcObj.name}:\n` + lines.join('\n');
+    }
+
+    [lengthInput, lengthSrc].forEach(el => {
+      el.addEventListener('input', updateLength);
+      el.addEventListener('change', updateLength);
+    });
+    document.querySelectorAll('.len-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lengthInput.value = btn.dataset.val;
+        lengthSrc.value = btn.dataset.unit;
+        updateLength();
+      });
+    });
+    document.getElementById('copyLengthBtn').addEventListener('click', () => copyText(lastLengthText));
+    updateLength();
+  </script>
+</body>
+</html>
