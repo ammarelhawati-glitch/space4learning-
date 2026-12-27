@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-363EYWD4V8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-363EYWD4V8');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قيد الإنشاء | Space4learn - فضاء للتعلم</title>
+
+    <!-- أيقونة تبويب المتصفح (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(-30 32 32)' fill='none' stroke='%23ff0000' stroke-width='3.5'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(30 32 32)' fill='none' stroke='%233b82f6' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff0000'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#050814',
+                            900: '#0b1224',
+                        },
+                        brand: {
+                            red: '#ff0000',
+                            blue: '#3b82f6',
+                            cyan: '#22d3ee',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.16), transparent 40%),
+                        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.18), transparent 42%),
+                        linear-gradient(150deg, #040711 0%, #0a1328 55%, #060b18 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        #starCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* رموز فيزيائية طافية */
+        .float-symbol {
+            position: fixed;
+            font-weight: 900;
+            color: rgba(56, 189, 248, 0.12);
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 14s ease-in-out infinite alternate;
+            direction: ltr;
+        }
+        @keyframes drift {
+            0% { transform: translateY(0px) rotate(-8deg); opacity: 0.10; }
+            50% { opacity: 0.22; }
+            100% { transform: translateY(-28px) rotate(10deg); opacity: 0.10; }
+        }
+
+        /* أنيميشن مدارات الذرة */
+        .orbit-a { animation: spinCW 8s linear infinite; transform-origin: 70px 70px; }
+        .orbit-b { animation: spinCCW 11s linear infinite; transform-origin: 70px 70px; }
+        .orbit-c { animation: spinCW 14s linear infinite; transform-origin: 70px 70px; }
+        @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+        /* نبضة النواة */
+        @keyframes corePulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.16); opacity: 1; }
+        }
+        .core-pulse {
+            animation: corePulse 2.4s ease-in-out infinite;
+            transform-origin: 70px 70px;
+        }
+
+        /* عنوان الموقع بتأثير نيون أزرق متدرج متحرك */
+        .domain-glow {
+            background: linear-gradient(90deg, #38bdf8, #ffffff, #22d3ee, #60a5fa, #38bdf8);
+            background-size: 260% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4.5s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.45));
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 260% 50%; }
+        }
+
+        /* شريط التقدم المتحرك */
+        .progress-bar-anim {
+            background: linear-gradient(90deg, #0ea5e9, #22d3ee, #6366f1, #0ea5e9);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* حركة الدعاية الدوّارة */
+        .promo-slide {
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .promo-slide.hidden-slide {
+            opacity: 0;
+            transform: translateY(10px);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .promo-slide.active-slide {
+            opacity: 1;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        /* شريط إعلاني أفقي مستمر */
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeRTL 26s linear infinite;
+        }
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeRTL {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        .red-accent { color: #ff0000; }
+    </style>
+</head>
+<body class="text-white flex flex-col justify-between relative">
+
+    <!-- خلفية نجوم متحركة -->
+    <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+    <!-- رموز فيزيائية طافية -->
+    <div aria-hidden="true">
+        <span class="float-symbol text-3xl sm:text-5xl" style="top: 12%; right: 8%; animation-delay: 0s;">λ</span>
+        <span class="float-symbol text-2xl sm:text-4xl" style="top: 24%; left: 10%; animation-delay: 1.5s;">Ω</span>
+        <span class="float-symbol text-2xl sm:text-4xl" style="bottom: 22%; right: 12%; animation-delay: 3s;">μC</span>
+        <span class="float-symbol text-3xl sm:text-5xl" style="bottom: 18%; left: 9%; animation-delay: 2s;">Å</span>
+        <span class="float-symbol text-xl sm:text-3xl" style="top: 52%; right: 5%; animation-delay: 4s;">eV</span>
+        <span class="float-symbol text-2xl sm:text-4xl" style="top: 60%; left: 6%; animation-delay: 2.5s;">Δ</span>
+    </div>
+
+    <!-- الشريط الدعائي العلوي المتحرك -->
+    <div class="ticker-wrap relative z-10 w-full overflow-hidden bg-gradient-to-l from-sky-600/25 via-indigo-600/25 to-cyan-600/25 border-b border-sky-400/25 backdrop-blur-md py-2.5">
+        <div class="ticker-track gap-10 text-xs sm:text-sm font-bold text-sky-100 whitespace-nowrap px-4">
+            <span>⚛️ قريباً على منصة فضاء للتعلم — معامل فيزياء افتراضية تفاعلية ثلاثية الأبعاد</span>
+            <span class="text-cyan-400">✦</span>
+            <span>📝 اختبارات ذكية بتصحيح تلقائي وفق منهج الشهادة السودانية</span>
+            <span class="text-cyan-400">✦</span>
+            <span>🔄 محاكاة تحويل الوحدات الفيزيائية وعكسها بخطوات الحل</span>
+            <span class="text-cyan-400">✦</span>
+            <span>📚 مكتبة أوراق العمل والامتحانات بصيغة PDF</span>
+            <span class="text-cyan-400">✦</span>
+            <span>🗓️ مخطط جدول المذاكرة الذكي مع الطباعة</span>
+            <span class="text-cyan-400">✦</span>
+            <!-- نسخة مكررة لاستمرار الحركة بسلاسة -->
+            <span>⚛️ قريباً على منصة فضاء للتعلم — معامل فيزياء افتراضية تفاعلية ثلاثية الأبعاد</span>
+            <span class="text-cyan-400">✦</span>
+            <span>📝 اختبارات ذكية بتصحيح تلقائي وفق منهج الشهادة السودانية</span>
+            <span class="text-cyan-400">✦</span>
+            <span>🔄 محاكاة تحويل الوحدات الفيزيائية وعكسها بخطوات الحل</span>
+            <span class="text-cyan-400">✦</span>
+            <span>📚 مكتبة أوراق العمل والامتحانات بصيغة PDF</span>
+            <span class="text-cyan-400">✦</span>
+            <span>🗓️ مخطط جدول المذاكرة الذكي مع الطباعة</span>
+            <span class="text-cyan-400">✦</span>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+        <div class="w-full max-w-3xl bg-slate-900/65 backdrop-blur-xl border border-sky-400/25 rounded-3xl p-6 sm:p-10 text-center shadow-[0_0_70px_rgba(56,189,248,0.18)]">
+
+            <!-- عنوان الموقع بصورة مميزة -->
+            <div class="mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-xs font-bold text-sky-200 mb-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse"></span>
+                    <span>منصة فضاء للتعلم | فيزياء الشهادة السودانية</span>
+                </div>
+
+                <div class="mx-auto max-w-xl rounded-2xl bg-slate-950/80 border border-sky-400/35 px-5 py-3.5 shadow-[0_0_30px_rgba(34,211,238,0.18)]">
+                    <p class="text-2xl sm:text-4xl font-black tracking-wide domain-glow" dir="ltr">
+                        www.space4learn.com
+                    </p>
+                </div>
+            </div>
+
+            <!-- ذرة تفاعلية ثلاثية المدارات -->
+            <div class="flex justify-center mb-5">
+                <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-slate-950/75 border border-sky-400/25 flex items-center justify-center shadow-[inset_0_0_30px_rgba(56,189,248,0.15)]">
+                    <svg class="w-28 h-28 sm:w-32 sm:h-32" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <g class="orbit-a">
+                            <ellipse cx="70" cy="70" rx="54" ry="20" transform="rotate(-25 70 70)" stroke="#38bdf8" stroke-width="2.5"/>
+                            <circle cx="119" cy="47" r="4.5" fill="#22d3ee"/>
+                        </g>
+                        <g class="orbit-b">
+                            <ellipse cx="70" cy="70" rx="54" ry="20" transform="rotate(35 70 70)" stroke="#818cf8" stroke-width="2.5"/>
+                            <circle cx="26" cy="39" r="4.5" fill="#a5b4fc"/>
+                        </g>
+                        <g class="orbit-c">
+                            <ellipse cx="70" cy="70" rx="54" ry="20" transform="rotate(90 70 70)" stroke="#ff0000" stroke-opacity="0.85" stroke-width="2.2"/>
+                            <circle cx="70" cy="16" r="4" fill="#f87171"/>
+                        </g>
+                        <g class="core-pulse">
+                            <circle cx="70" cy="70" r="11" fill="#38bdf8"/>
+                            <circle cx="70" cy="70" r="6" fill="#ffffff"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="text-2xl sm:text-4xl font-black mb-2 leading-tight">
+                نُطلق <span class="text-cyan-300">تجربة جديدة</span> قريباً!
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-6">
+                هذه الصفحة قيد الإنشاء والتطوير لتقديم شرح أسهل وأمتع ومُحاكي تفاعلي متكامل لطلبة الصف الثالث الثانوي.
+            </p>
+
+            <!-- بطاقة الدعاية المتحركة (تبديل تلقائي كل 3.5 ثانية) -->
+            <div class="relative bg-slate-950/70 border border-cyan-400/25 rounded-2xl p-4 sm:p-5 mb-6 min-h-[108px] flex items-center justify-center overflow-hidden">
+                <div class="promo-slide active-slide w-full">
+                    <div class="text-cyan-300 text-xs font-bold mb-1">ماذا ينتظرك قريباً؟</div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">🧪 معامل افتراضية تفاعلية</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">جرّب القوانين الفيزيائية بيدك وشاهد النتيجة مباشرةً على الشاشة.</p>
+                </div>
+                <div class="promo-slide hidden-slide w-full">
+                    <div class="text-cyan-300 text-xs font-bold mb-1">تدرّب بذكاء</div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">🤖 اختبارات ذكية بتصحيح تلقائي</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">اختبر نفسك في وحدات المنهج السوداني واعرف مستواك فوراً.</p>
+                </div>
+                <div class="promo-slide hidden-slide w-full">
+                    <div class="text-cyan-300 text-xs font-bold mb-1">كل ما تحتاجه في مكان واحد</div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">📚 أوراق عمل PDF + ملخصات</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">ملفات منظمة للمراجعة السريعة والاستعداد الكامل للامتحان.</p>
+                </div>
+                <div class="promo-slide hidden-slide w-full">
+                    <div class="text-cyan-300 text-xs font-bold mb-1">أدوات مساعدة</div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">🔄 محاكاة تحويل الوحدات + جدول مذاكرة</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">حوّل المايكروكولوم والأنجستروم والإلكترون فولت بسهولة ونظّم وقتك.</p>
+                </div>
+            </div>
+
+            <!-- مؤشرات شرائح الدعاية -->
+            <div class="flex items-center justify-center gap-2 mb-6" id="promoDots">
+                <span class="w-6 h-2 rounded-full bg-cyan-400 transition-all"></span>
+                <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
+                <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
+                <span class="w-2 h-2 rounded-full bg-white/25 transition-all"></span>
+            </div>
+
+            <!-- شريط التقدم -->
+            <div class="max-w-md mx-auto mb-7">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-300 mb-1.5">
+                    <span>نسبة جاهزية الصفحة</span>
+                    <span class="text-cyan-300">75%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden border border-white/10">
+                    <div class="h-full rounded-full progress-bar-anim" style="width: 75%;"></div>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold shadow-lg shadow-sky-600/30 transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                    <span>العودة للرئيسية</span>
+                </a>
+                <a href="https://wa.me/249121790640" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+                    <span>تواصل عبر واتساب</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="relative z-10 text-center py-4 px-4 text-xs sm:text-sm text-slate-400 border-t border-white/10 bg-slate-950/50">
+        جميع الحقوق محفوظة لمنصة
+        <span class="font-bold text-white" dir="ltr">Space<span class="red-accent">4</span>learn</span>
+        &copy; 2026 —
+        <a href="https://www.space4learn.com" class="text-cyan-300 font-bold hover:underline" dir="ltr">www.space4learn.com</a>
+    </footer>
+
+    <script>
+        // حركة النجوم في الخلفية
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const count = Math.min(110, Math.floor((canvas.width * canvas.height) / 11000));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.8 + 0.4,
+                alpha: Math.random() * 0.7 + 0.25,
+                speed: Math.random() * 0.28 + 0.08
+            }));
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => {
+                s.y -= s.speed;
+                if (s.y < -4) {
+                    s.y = canvas.height + 4;
+                    s.x = Math.random() * canvas.width;
+                }
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(186, 230, 253, ${s.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateStars);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animateStars();
+
+        // تدوير شرائح الدعاية تلقائياً
+        const slides = document.querySelectorAll('.promo-slide');
+        const dots = document.querySelectorAll('#promoDots span');
+        let currentSlide = 0;
+
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active-slide');
+            slides[currentSlide].classList.add('hidden-slide');
+            dots[currentSlide].className = 'w-2 h-2 rounded-full bg-white/25 transition-all';
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.remove('hidden-slide');
+            slides[currentSlide].classList.add('active-slide');
+            dots[currentSlide].className = 'w-6 h-2 rounded-full bg-cyan-400 transition-all';
+        }, 3500);
+
+        // حماية بسيطة من القائمة اليمنى
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
