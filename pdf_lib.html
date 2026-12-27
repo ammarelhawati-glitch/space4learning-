@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-363EYWD4V8"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-363EYWD4V8');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوراق العمل والامتحانات | Space4learn - فضاء للتعلم</title>
+
+    <!-- أيقونة تبويب المتصفح (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(-30 32 32)' fill='none' stroke='%23ff0000' stroke-width='3.5'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(30 32 32)' fill='none' stroke='%233b82f6' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff0000'/%3E%3C/svg%3E">
+    <link rel="alternate icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#070b14',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        brand: {
+                            red: '#ff0000',
+                            blue: '#3b82f6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            overflow-x: hidden;
+            /* منع النسخ العشوائي للنصوص مع الإبقاء على حقول الإدخال قابلة للاستخدام */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        input, textarea, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        .red-accent {
+            color: #ff0000;
+        }
+
+        /* خلفية الهيدر الفضائية المتناسقة مع الموقع الرئيسي */
+        .hero-bg {
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 80px 120px, rgba(255, 255, 255, 0.45), transparent),
+                radial-gradient(1.5px 1.5px at 160px 60px, rgba(255, 255, 255, 0.55), transparent),
+                radial-gradient(circle at 82% 20%, rgba(59, 130, 246, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 18% 80%, rgba(255, 0, 0, 0.22) 0%, transparent 45%),
+                linear-gradient(135deg, #070b14 0%, #0f172a 60%, #0b1224 100%);
+            background-size: 220px 220px, 260px 260px, 180px 180px, cover, cover, cover;
+        }
+
+        /* علامة مائية خفيفة */
+        .watermark-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .wm-float {
+            position: absolute;
+            font-size: clamp(0.95rem, 2vw, 1.45rem);
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: rgba(15, 23, 42, 0.045);
+            white-space: nowrap;
+            direction: ltr;
+            animation: floatWatermark 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatWatermark {
+            0% { transform: translate(5vw, 18vh) rotate(-18deg); }
+            50% { transform: translate(42vw, 45vh) rotate(-12deg); }
+            100% { transform: translate(16vw, 76vh) rotate(-20deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .pdf-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease;
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .filter-pill.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.45);
+        }
+
+        .type-pill.active {
+            background-color: #ff0000;
+            color: #ffffff;
+            border-color: #ff0000;
+            box-shadow: 0 6px 14px -4px rgba(255, 0, 0, 0.35);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- طبقة العلامة المائية الخفيفة -->
+    <div class="watermark-layer" aria-hidden="true">
+        <div class="wm-float">www.space4learn.com</div>
+    </div>
+
+    <!-- ==================== STICKY TOP NAV ==================== -->
+    <nav class="sticky top-0 z-40 bg-space-950/95 backdrop-blur-md border-b border-white/10 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-bold text-xs sm:text-sm transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+                <span>العودة إلى الرئيسية</span>
+            </a>
+
+            <a href="https://www.space4learn.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white font-black text-sm sm:text-base tracking-tight hover:opacity-90 transition">
+                <span class="hidden sm:inline">فضاء <span class="red-accent">لـ</span>لتعلم</span>
+                <span class="text-white/40 hidden sm:inline">|</span>
+                <span dir="ltr">Space<span class="red-accent">4</span>learn</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ==================== COSMIC HERO HEADER ==================== -->
+    <header class="hero-bg relative text-white overflow-hidden border-b-4 border-brand-red z-10">
+        <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-red-600/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-bold text-blue-200 mb-4">
+                <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                مكتبة PDF | فيزياء الشهادة السودانية
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow">
+                أوراق العمل والامتحانات
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed font-medium">
+                تصفح وحمّل أوراق العمل، النماذج المحلولة، وملخصات الفيزياء بصيغة PDF بسهولة.
+            </p>
+
+            <!-- إحصائيات ديناميكية تُحسب تلقائياً من مصفوفة الملفات -->
+            <div class="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 text-center">
+                    <div id="statTotal" class="text-2xl font-black text-white">0</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-0.5">إجمالي الملفات</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 text-center">
+                    <div id="statWorksheets" class="text-2xl font-black text-blue-400">0</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-0.5">أوراق العمل</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 text-center">
+                    <div id="statExams" class="text-2xl font-black text-red-400">0</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-0.5">الامتحانات</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 text-center">
+                    <div id="statUnits" class="text-2xl font-black text-emerald-400">0</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-0.5">الوحدات</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+
+        <!-- شريط البحث والتصفية -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">تصفح مكتبة الملفات</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-0.5">اختر الوحدة أو نوع الملف أو ابحث مباشرةً</p>
+                </div>
+
+                <!-- حقل البحث الفوري -->
+                <div class="relative w-full md:w-80">
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="ابحث باسم الورقة أو الوحدة..."
+                        aria-label="ابحث باسم الورقة أو الوحدة"
+                        class="w-full pr-11 pl-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-brand-blue focus:ring-4 focus:ring-blue-500/10 outline-none text-sm font-medium transition-all"
+                    >
+                    <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- أزرار تصفية الوحدات -->
+            <div id="unitFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3 border-b border-slate-100">
+                <button data-unit="الكل" class="filter-pill active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer">الكل</button>
+                <button data-unit="الموجات والبصريات" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition cursor-pointer">💡 الموجات والبصريات</button>
+                <button data-unit="الكهرباء" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition cursor-pointer">⚡ الكهرباء</button>
+                <button data-unit="المغناطيسية" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-purple-50 hover:border-purple-300 hover:text-purple-700 transition cursor-pointer">🧲 المغناطيسية</button>
+                <button data-unit="الفيزياء الحديثة" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 transition cursor-pointer">⚛️ الفيزياء الحديثة</button>
+                <button data-unit="الحركة" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-teal-50 hover:border-teal-300 hover:text-teal-700 transition cursor-pointer">🔄 الحركة</button>
+                <button data-unit="امتحانات عامة" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 transition cursor-pointer">📝 امتحانات عامة</button>
+            </div>
+
+            <!-- أزرار تصفية نوع الملف -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div id="typeFilterBar" class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500 ml-1">نوع الملف:</span>
+                    <button data-type="الكل" class="type-pill active px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer">الكل</button>
+                    <button data-type="ورقة عمل" class="type-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition cursor-pointer">ورقة عمل</button>
+                    <button data-type="امتحان" class="type-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition cursor-pointer">امتحان</button>
+                    <button data-type="ملخص" class="type-pill px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-red-50 hover:border-red-300 hover:text-red-700 transition cursor-pointer">ملخص</button>
+                </div>
+
+                <span id="resultsCount" class="text-xs font-bold text-slate-500">عرض 0 ملف</span>
+            </div>
+        </section>
+
+        <!-- ملاحظة لطيفة لصاحب الموقع (يمكن حذفها بعد رفع الملفات الفعلية) -->
+        <div class="mb-6 rounded-2xl bg-sky-50 border border-sky-200 px-4 py-3 text-xs sm:text-sm text-sky-900 flex flex-wrap items-center justify-between gap-2">
+            <span><strong>ملاحظة:</strong> الملفات المعروضة حالياً هي نماذج تجريبية قابلة للاستبدال مباشرة بروابط PDF الخاصة بك أو روابط Google Drive داخل مصفوفة <code dir="ltr" class="bg-white/80 px-1.5 py-0.5 rounded font-bold text-sky-800">worksheetsData</code>.</span>
+            <span class="font-extrabold text-sky-700/70 text-xs" dir="ltr">www.space4learn.com</span>
+        </div>
+
+        <!-- شبكة بطاقات ملفات PDF -->
+        <section id="pdfGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- تُملأ تلقائياً عبر JavaScript -->
+        </section>
+
+        <!-- حالة عدم وجود نتائج بحث -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300">
+            <div class="text-5xl mb-3">📂</div>
+            <h3 class="text-xl font-bold text-slate-800">لا توجد ملفات مطابقة لبحثك</h3>
+            <p class="text-slate-500 mt-1 text-sm">جرّب البحث بكلمة أخرى أو أعد ضبط الفلاتر لعرض جميع الملفات.</p>
+            <button id="resetBtn" type="button" class="mt-5 px-5 py-2.5 rounded-xl bg-space-900 text-white text-sm font-bold hover:bg-slate-800 transition cursor-pointer">
+                عرض جميع الملفات
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== PDF PREVIEW MODAL ==================== -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-space-950/80 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-white rounded-3xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <!-- رأس النافذة -->
+            <div class="bg-space-900 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 border-b-2 border-brand-red">
+                <div class="min-w-0">
+                    <h3 id="modalTitle" class="font-extrabold text-sm sm:text-base truncate">معاينة الملف</h3>
+                    <p id="modalMeta" class="text-[11px] text-slate-300 truncate"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="modalOpenDirect" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-blue hover:bg-blue-500 text-white text-xs font-bold transition">
+                        <span>فتح مباشر</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                    <button id="closeModalBtn" type="button" aria-label="إغلاق المعاينة" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- إطار معاينة PDF -->
+            <div class="flex-1 relative bg-slate-100">
+                <iframe id="pdfIframe" src="" class="w-full h-full border-0" title="معاينة ملف PDF"></iframe>
+            </div>
+
+            <!-- شريط تنبيه احتياطي في أسفل المعاينة -->
+            <div class="bg-slate-50 border-t border-slate-200 px-4 py-2 text-center text-xs text-slate-600">
+                إذا لم تظهر المعاينة داخل المتصفح (بسبب إعدادات الجوال أو رابط خارجي)، استخدم زر <strong>«فتح مباشر»</strong> بالأعلى.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-space-900 text-slate-300 py-7 border-t-4 border-brand-red relative z-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-bold text-sm sm:text-base">
+                جميع الحقوق محفوظة لمنصة Space<span class="red-accent">4</span>learn &copy; 2026 —
+                <a href="https://www.space4learn.com" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline" dir="ltr">www.space4learn.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button
+        id="scrollTopBtn"
+        type="button"
+        aria-label="العودة للأعلى"
+        class="fixed bottom-6 left-6 w-12 h-12 rounded-2xl bg-space-900 hover:bg-brand-red text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 z-40 border border-white/15 cursor-pointer"
+    >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           دليل إضافة وتعديل ملفات PDF بسهولة:
+           -------------------------------------------------------------------------
+           1) إذا رفعت ملف PDF داخل مجلد في موقعك (مثلاً مجلد pdfs):
+              ضع المسار النسبي مباشرة، مثل:  url: "pdfs/waves-sheet-1.pdf"
+
+           2) إذا كان الملف مرفوعاً على Google Drive:
+              الصق رابط المشاركة كما هو، مثل:
+              url: "https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
+              وستقوم الصفحة تلقائياً بتحويله لرابط معاينة داخل النافذة (/preview).
+
+           3) قيم unit المدعومة للتصفية:
+              "الموجات والبصريات" | "الكهرباء" | "المغناطيسية" |
+              "الفيزياء الحديثة" | "الحركة" | "امتحانات عامة"
+
+           4) قيم type المدعومة للتصفية:
+              "ورقة عمل" | "امتحان" | "ملخص"
+           ========================================================================= */
+
+        // أمثلة تجريبية قابلة للاستبدال بملفاتك الفعلية
+        const worksheetsData = [
+            {
+                id: 1,
+                title: "ورقة عمل (1): الموجات وخصائصها",
+                description: "أسئلة اختيار من متعدد ومسائل حسابية على الموجات المستعرضة والطولية وسرعة الانتشار.",
+                unit: "الموجات والبصريات",
+                type: "ورقة عمل",
+                pages: "4 صفحات",
+                status: "محلولة",
+                url: "pdfs/waves-sheet-1.pdf"
+            },
+            {
+                id: 2,
+                title: "ملخص قوانين الانكسار والمنشور والمرايا",
+                description: "تجميع مركز لقوانين قانون سنل، الزاوية الحرجة، المرايا الكرية، والعدسات مع رسم الحالات.",
+                unit: "الموجات والبصريات",
+                type: "ملخص",
+                pages: "6 صفحات",
+                status: "شامل",
+                url: "pdfs/optics-summary.pdf"
+            },
+            {
+                id: 3,
+                title: "ورقة عمل (2): الكهرباء الساكنة وقانون كولوم",
+                description: "تمارين متدرجة على حساب القوة الكهربائية والمجال الكهربائي وتوزيع الشحنات.",
+                unit: "الكهرباء",
+                type: "ورقة عمل",
+                pages: "5 صفحات",
+                status: "غير محلولة",
+                url: "pdfs/static-electricity-sheet.pdf"
+            },
+            {
+                id: 4,
+                title: "امتحان وحدة الكهرباء التيارية والدوائر",
+                description: "نموذج امتحان متكامل على قانون أوم، توصيل المقاومات على التوالي والتوازي، والقدرة.",
+                unit: "الكهرباء",
+                type: "امتحان",
+                pages: "3 صفحات",
+                status: "محلولة",
+                url: "pdfs/circuits-exam.pdf"
+            },
+            {
+                id: 5,
+                title: "ورقة عمل: المغناطيسية وقاعدة فليمنج",
+                description: "تطبيقات عملية على خطوط الفيض المغناطيسي، تجربة أورستد، والقوة على موصل يمر به تيار.",
+                unit: "المغناطيسية",
+                type: "ورقة عمل",
+                pages: "4 صفحات",
+                status: "محلولة",
+                url: "pdfs/magnetism-sheet.pdf"
+            },
+            {
+                id: 6,
+                title: "ملخص الفيزياء الذرية والنشاط الإشعاعي",
+                description: "نماذج الذرة، مستويات الطاقة، معادلات الانحلال الإشعاعي، وعمر النصف.",
+                unit: "الفيزياء الحديثة",
+                type: "ملخص",
+                pages: "7 صفحات",
+                status: "شامل",
+                url: "pdfs/modern-physics-summary.pdf"
+            },
+            {
+                id: 7,
+                title: "ورقة عمل: الحركة الدائرية والتوافقية البسيطة",
+                description: "مسائل على القوة الجاذبة المركزية، البندول البسيط، وحساب الزمن الدوري والتردد.",
+                unit: "الحركة",
+                type: "ورقة عمل",
+                pages: "4 صفحات",
+                status: "غير محلولة",
+                url: "pdfs/motion-sheet.pdf"
+            },
+            {
+                id: 8,
+                title: "نموذج امتحان تجريبي شامل - الشهادة السودانية",
+                description: "اختبار شامل يغطي جميع وحدات المقرر مع نموذج الإجابة وتوزيع الدرجات.",
+                unit: "امتحانات عامة",
+                type: "امتحان",
+                pages: "8 صفحات",
+                status: "محلولة",
+                url: "pdfs/sudan-physics-mock-exam.pdf"
+            }
+        ];
+
+        // ألوان الشريط العلوي وشارة الوحدة لكل وحدة دراسية
+        const UNIT_STYLES = {
+            "الموجات والبصريات": { bar: "from-amber-400 to-orange-500", badge: "bg-amber-50 text-amber-700 border-amber-200" },
+            "الكهرباء": { bar: "from-sky-500 to-blue-600", badge: "bg-sky-50 text-sky-700 border-sky-200" },
+            "المغناطيسية": { bar: "from-purple-500 to-fuchsia-500", badge: "bg-purple-50 text-purple-700 border-purple-200" },
+            "الفيزياء الحديثة": { bar: "from-emerald-500 to-green-600", badge: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+            "الحركة": { bar: "from-teal-500 to-cyan-600", badge: "bg-teal-50 text-teal-700 border-teal-200" },
+            "امتحانات عامة": { bar: "from-red-600 to-rose-500", badge: "bg-rose-50 text-rose-700 border-rose-200" }
+        };
+
+        const TYPE_STYLES = {
+            "ورقة عمل": "bg-blue-50 text-blue-700",
+            "امتحان": "bg-red-50 text-red-700",
+            "ملخص": "bg-emerald-50 text-emerald-700"
+        };
+
+        // تحويل رابط Google Drive العادي إلى رابط معاينة (/preview) تلقائياً
+        function normalizePreviewUrl(rawUrl) {
+            if (!rawUrl) return "";
+            const driveMatch = rawUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+            if (driveMatch && driveMatch[1]) {
+                return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+            }
+            return rawUrl;
+        }
+
+        // تحديث الإحصائيات الديناميكية في الهيدر
+        function updateHeroStats() {
+            const total = worksheetsData.length;
+            const worksheetsCount = worksheetsData.filter(item => item.type === "ورقة عمل").length;
+            const examsCount = worksheetsData.filter(item => item.type === "امتحان").length;
+            const uniqueUnits = new Set(worksheetsData.map(item => item.unit)).size;
+
+            document.getElementById("statTotal").textContent = total;
+            document.getElementById("statWorksheets").textContent = worksheetsCount;
+            document.getElementById("statExams").textContent = examsCount;
+            document.getElementById("statUnits").textContent = uniqueUnits;
+        }
+
+        // عناصر الواجهة
+        const pdfGrid = document.getElementById("pdfGrid");
+        const emptyState = document.getElementById("emptyState");
+        const searchInput = document.getElementById("searchInput");
+        const unitBtns = document.querySelectorAll(".filter-pill");
+        const typeBtns = document.querySelectorAll(".type-pill");
+        const resultsCount = document.getElementById("resultsCount");
+        const resetBtn = document.getElementById("resetBtn");
+
+        const previewModal = document.getElementById("previewModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalMeta = document.getElementById("modalMeta");
+        const modalOpenDirect = document.getElementById("modalOpenDirect");
+        const pdfIframe = document.getElementById("pdfIframe");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+
+        let selectedUnit = "الكل";
+        let selectedType = "الكل";
+
+        // عرض البطاقات حسب البحث والوحدة والنوع
+        function renderCards() {
+            const query = searchInput.value.trim().toLowerCase();
+            pdfGrid.innerHTML = "";
+
+            const filtered = worksheetsData.filter(item => {
+                const matchUnit = selectedUnit === "الكل" || item.unit === selectedUnit;
+                const matchType = selectedType === "الكل" || item.type === selectedType;
+                const matchQuery =
+                    !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.unit.toLowerCase().includes(query) ||
+                    item.description.toLowerCase().includes(query) ||
+                    item.type.toLowerCase().includes(query);
+                return matchUnit && matchType && matchQuery;
+            });
+
+            resultsCount.textContent = `عرض ${filtered.length} من ${worksheetsData.length} ملف`;
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            filtered.forEach((item, idx) => {
+                const uStyle = UNIT_STYLES[item.unit] || { bar: "from-slate-500 to-slate-700", badge: "bg-slate-100 text-slate-700 border-slate-200" };
+                const tStyle = TYPE_STYLES[item.type] || "bg-slate-100 text-slate-700";
+
+                const statusBadge = item.status
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${item.status === 'محلولة' ? 'bg-emerald-50 text-emerald-700' : item.status === 'غير محلولة' ? 'bg-amber-50 text-amber-700' : 'bg-indigo-50 text-indigo-700'}">${item.status}</span>`
+                    : "";
+
+                const pagesBadge = item.pages
+                    ? `<span class="text-[11px] font-semibold text-slate-500">📄 ${item.pages}</span>`
+                    : "";
+
+                const card = document.createElement("article");
+                card.style.animationDelay = `${idx * 35}ms`;
+                card.className = "pdf-card fade-in-up bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-slate-300/60 overflow-hidden flex flex-col";
+
+                card.innerHTML = `
+                    <div class="h-1.5 w-full bg-gradient-to-l ${uStyle.bar}"></div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-3.5">
+                            <!-- أيقونة PDF -->
+                            <div class="w-12 h-12 rounded-xl bg-red-50 border border-red-100 text-red-600 flex flex-col items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-[9px] font-black leading-none -mt-0.5">PDF</span>
+                            </div>
+
+                            <div class="flex flex-col items-end gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${uStyle.badge}">${item.unit}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${tStyle}">${item.type}</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-1.5">${item.title}</h3>
+                        <p class="text-slate-500 text-xs sm:text-sm leading-relaxed flex-1 mb-4">${item.description}</p>
+
+                        <div class="flex items-center justify-between gap-2 mb-4 pt-2.5 border-t border-slate-100">
+                            ${pagesBadge}
+                            ${statusBadge}
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button
+                                type="button"
+                                data-preview-id="${item.id}"
+                                class="preview-trigger inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-space-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                <span>معاينة</span>
+                            </button>
+
+                            <a
+                                href="${item.url}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-blue hover:bg-blue-500 text-white text-xs font-bold transition shadow-sm"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                <span>فتح / تحميل</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                pdfGrid.appendChild(card);
+            });
+
+            // ربط أزرار المعاينة
+            document.querySelectorAll(".preview-trigger").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = Number(btn.dataset.previewId);
+                    const file = worksheetsData.find(f => f.id === id);
+                    if (file) openPreview(file);
+                });
+            });
+        }
+
+        // فتح نافذة معاينة PDF
+        function openPreview(file) {
+            modalTitle.textContent = file.title;
+            modalMeta.textContent = `${file.unit} • ${file.type}${file.pages ? ' • ' + file.pages : ''}${file.status ? ' • ' + file.status : ''}`;
+            modalOpenDirect.href = file.url;
+            pdfIframe.src = normalizePreviewUrl(file.url);
+            previewModal.classList.remove("hidden");
+            previewModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        // إغلاق نافذة معاينة PDF
+        function closePreview() {
+            previewModal.classList.add("hidden");
+            previewModal.classList.remove("flex");
+            pdfIframe.src = "";
+            document.body.style.overflow = "";
+        }
+
+        closeModalBtn.addEventListener("click", closePreview);
+        previewModal.addEventListener("click", (e) => {
+            if (e.target === previewModal) closePreview();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !previewModal.classList.contains("hidden")) {
+                closePreview();
+            }
+        });
+
+        // تفعيل تصفية الوحدات
+        unitBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                unitBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                selectedUnit = btn.dataset.unit;
+                renderCards();
+            });
+        });
+
+        // تفعيل تصفية نوع الملف
+        typeBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                typeBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                selectedType = btn.dataset.type;
+                renderCards();
+            });
+        });
+
+        // البحث الفوري
+        searchInput.addEventListener("input", renderCards);
+
+        // إعادة ضبط البحث والفلاتر
+        resetBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            selectedUnit = "الكل";
+            selectedType = "الكل";
+            unitBtns.forEach(b => b.classList.toggle("active", b.dataset.unit === "الكل"));
+            typeBtns.forEach(b => b.classList.toggle("active", b.dataset.type === "الكل"));
+            renderCards();
+        });
+
+        // زر العودة للأعلى
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 360) {
+                scrollTopBtn.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+            } else {
+                scrollTopBtn.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+            }
+        });
+        scrollTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // منع القائمة اليمنى لحماية المحتوى التعليمي
+        document.addEventListener("contextmenu", (e) => {
+            if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+                e.preventDefault();
+            }
+        });
+
+        // التشغيل الأولي
+        updateHeroStats();
+        renderCards();
+    </script>
+</body>
+</html>
